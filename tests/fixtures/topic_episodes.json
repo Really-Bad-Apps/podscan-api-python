@@ -1,0 +1,301 @@
+{
+  "episodes": [
+    {
+      "episode_fully_processed": true,
+      "episode_analysis_status": "done",
+      "retranscribed": false,
+      "is_diarized": false,
+      "episode_id": "ep_9lmar2op27zbx2nw",
+      "episode_guid": "e8de16c4be964135a5125571f0c55e96",
+      "episode_guid_is_uuid": false,
+      "episode_title": "ET+ Milliarden für Künstliche Intelligenz: Kann die EU ihren Rückstand noch aufholen? #358",
+      "episode_title_display": "ET+ Milliarden für Künstliche Intelligenz: Kann die EU ihren Rückstand noch aufholen? #358",
+      "episode_url": "https://epoch-times-nachrichten.podigee.io/358-et-milliarden-fur-kunstliche-intelligenz-kann-die-eu-ihren-ruckstand-noch-aufholen-358",
+      "episode_audio_url": "https://audio.podigee-cdn.net/2676080-m-9e44a3247d3d45308e2d8c13d286fed3.mp3?source=feed",
+      "episode_audio_url_normalized": "audio.podigee-cdn.net/2676080-m-9e44a3247d3d45308e2d8c13d286fed3.mp3",
+      "audio_removed": false,
+      "audio_removed_since": null,
+      "episode_image_url": "https://images.podigee-cdn.net/0x,snvPKcgew5T0N2x52k4NR8Vdvf64x9JmfBcgKNkTeRn4=/https://main.podigee-cdn.net/uploads/u83414/e040d5e7-b8a8-43e3-ac5e-6111cd39722a.jpg",
+      "episode_duration": 701,
+      "episode_word_count": 1515,
+      "episode_categories": [
+        {
+          "category_id": "ct_2v89gony7jnrqj3d",
+          "category_name": "news"
+        },
+        {
+          "category_id": "ct_3pk7q259ebwvr4bx",
+          "category_name": "science"
+        },
+        {
+          "category_id": "ct_akrev35bm4w4ypql",
+          "category_name": "society"
+        },
+        {
+          "category_id": "ct_ox4amd5d9pweyq2r",
+          "category_name": "culture"
+        }
+      ],
+      "episode_iab_category": {
+        "iab_category_id": "ic_36odkawbbpa5rlbp",
+        "unique_id": "597",
+        "name": "Artificial Intelligence",
+        "tier_path": "Technology & Computing > Artificial Intelligence",
+        "confidence": "0.9100",
+        "reason": "The sustained subject is artificial intelligence in European industry, including investment, manufacturing applications, computing infrastructure, and business adoption."
+      },
+      "episode_has_guests": false,
+      "episode_has_sponsors": false,
+      "created_at": "2026-12-10T18:01:23+00:00",
+      "updated_at": "2026-12-10T18:03:07+00:00",
+      "posted_at": "2026-12-10T17:57:32+00:00",
+      "episode_transcript": "[00:00:00.060 --> 00:00:25.480] Willkommen zu Epoch Im Fokus + mit dem Thema Milliarden für künstliche Intelligenz. Kann die EU ihren Rückstand noch aufholen? Ein Artikel von Patrick Langendorf, 9. Dezember 2026, am Mikrofon Bastian Kämmerer. Acht europäische Konzerne wollen den Rückstand mit KI-Wet",
+      "episode_transcript_word_level_timestamps": null,
+      "episode_description": "Acht europäische Konzerne wollen den Rückstand im KI-Wettlauf aufholen. Im Mittelpunkt steht die industrielle Anwendung Künstlicher Intelligenz. Welche Chancen hat die EU gegenüber den USA und China?",
+      "episode_permalink": "https://epoch-times-nachrichten.podigee.io/358-et-milliarden-fur-kunstliche-intelligenz-kann-die-eu-ihren-ruckstand-noch-aufholen-358",
+      "episode_apple_url": null,
+      "episode_spotify_url": null,
+      "podcast": {
+        "podcast_id": "pd_z3od9ww6pgk9vxa8",
+        "podcast_name": "Epoch Im Fokus +",
+        "podcast_name_display": "Epoch Im Fokus +",
+        "podcast_url": "https://epoch-times-nachrichten.podigee.io/",
+        "podcast_reach_score": 34
+      },
+      "metadata": {
+        "hosts": [
+          {
+            "host_name": "Bastian Kämmerer",
+            "host_company": "Epoch Times Deutschland",
+            "host_social_media_links": null,
+            "speaker_label": "SPEAKER_01"
+          }
+        ],
+        "guests": [],
+        "sponsors": [],
+        "speakers": {
+          "SPEAKER_01": "Bastian Kämmerer"
+        },
+        "has_hosts": true,
+        "has_guests": false,
+        "has_sponsors": false,
+        "is_branded": false,
+        "is_branded_confidence_score": 0.96,
+        "is_branded_confidence_reason": "The episode is a reported editorial feature and contains no clear paid sponsorship or branded-content promotion.",
+        "summary_keywords": [
+          "European industrial artificial intelligence",
+          "European Tech Creators Coalition",
+          "EU artificial intelligence investment gap",
+          "industrial AI applications",
+          "China industrial robot installations",
+          "European AI data centers",
+          "InvestAI initiative",
+          "European manufacturing data",
+          "Nvidia chip dependence",
+          "data center energy consumption",
+          "German small business AI adoption"
+        ],
+        "summary_long": "This narrated report explores the European Union’s effort to strengthen its position in artificial intelligence, especially through industrial applications. It compares private AI investment in the United States, China, and Europe, and discusses the European Tech Creators Coalition’s proposals for c",
+        "summary_short": "The episode examines whether Europe can close its artificial-intelligence gap by applying AI to industry, building computing infrastructure, and supporting broader adoption by businesses.",
+        "first_occurences": [
+          {
+            "type": "host",
+            "value": "Bastian Kämmerer",
+            "first_occurence": "00:00:00"
+          },
+          {
+            "type": "keyword",
+            "value": "European industrial artificial intelligence",
+            "first_occurence": "00:00:00"
+          },
+          {
+            "type": "keyword",
+            "value": "European Tech Creators Coalition",
+            "first_occurence": "00:01:38"
+          },
+          {
+            "type": "keyword",
+            "value": "EU artificial intelligence investment gap",
+            "first_occurence": "00:02:59"
+          },
+          {
+            "type": "keyword",
+            "value": "industrial AI applications",
+            "first_occurence": "00:00:28"
+          },
+          {
+            "type": "keyword",
+            "value": "China industrial robot installations",
+            "first_occurence": "00:06:35"
+          },
+          {
+            "type": "keyword",
+            "value": "European AI data centers",
+            "first_occurence": "00:08:02"
+          },
+          {
+            "type": "keyword",
+            "value": "InvestAI initiative",
+            "first_occurence": "00:08:02"
+          },
+          {
+            "type": "keyword",
+            "value": "European manufacturing data",
+            "first_occurence": "00:05:09"
+          },
+          {
+            "type": "keyword",
+            "value": "Nvidia chip dependence",
+            "first_occurence": "00:08:57"
+          },
+          {
+            "type": "keyword",
+            "value": "data center energy consumption",
+            "first_occurence": "00:09:21"
+          },
+          {
+            "type": "keyword",
+            "value": "German small business AI adoption",
+            "first_occurence": "00:10:15"
+          }
+        ],
+        "brand_safety": {
+          "framework": "GARM",
+          "risk_level": "none",
+          "recommendation": "safe_for_all",
+          "categories": [
+            {
+              "name": "Adult & Explicit Sexual Content",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            },
+            {
+              "name": "Arms & Ammunition",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            },
+            {
+              "name": "Crime & Harmful acts to individuals and Society, Human Right Violations",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            },
+            {
+              "name": "Death, Injury or Military Conflict",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            },
+            {
+              "name": "Online piracy",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            },
+            {
+              "name": "Hate speech & acts of aggression",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            },
+            {
+              "name": "Obscenity and Profanity",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            },
+            {
+              "name": "Illegal Drugs/Tobacco/e-cigarettes/Vaping/Alcohol",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            },
+            {
+              "name": "Spam or Harmful Content",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            },
+            {
+              "name": "Terrorism",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            },
+            {
+              "name": "Debated Sensitive Social Issue",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            },
+            {
+              "name": "Misinformation",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            }
+          ]
+        },
+        "producer": [],
+        "has_producer": false,
+        "podcast_network": [],
+        "has_podcast_network": false
+      },
+      "topics": [
+        {
+          "topic_id": "tp_g6p3njrzy2lpbaz9",
+          "topic_name_normalized": "european industrial artificial intelligence",
+          "topic_name": "European industrial artificial intelligence",
+          "sentiment": {
+            "label": "Neutral",
+            "short": "",
+            "score": 0.1
+          }
+        },
+        {
+          "topic_id": "tp_6d8gb5ko3g69b3vz",
+          "topic_name_normalized": "european tech creators coalition",
+          "topic_name": "European Tech Creators Coalition",
+          "sentiment": {
+            "label": "Slightly positive",
+            "short": "+",
+            "score": 0.2
+          }
+        }
+      ],
+      "companies": [
+        {
+          "mention_id": "cm_pjn7wd8vn5ebgx9y",
+          "company_id": "co_nb6vkr7xo7w285gx",
+          "name": "NVIDIA CORP",
+          "ticker": "NVDA",
+          "exchange": "NASDAQ",
+          "mention_count": 1,
+          "ad_mention_count": 0,
+          "editorial_mention_count": 1,
+          "salience": 30,
+          "sentiment": "neutral",
+          "sentiment_score": 0,
+          "confidence": 100,
+          "is_within_ad_read": false,
+          "is_speaker_affiliated": false,
+          "context_summary": "Nvidia is identified as the American processor supplier used by a Munich data center.",
+          "mentioned_as": "Nvidia"
+        }
+      ],
+      "sponsor_segments": null,
+      "listener_engagement": null,
+      "youtube_video": null
+    }
+  ],
+  "pagination": {
+    "total": 1,
+    "per_page": 1,
+    "current_page": 1,
+    "last_page": 1,
+    "from": 1,
+    "to": 1
+  }
+}

@@ -1,6 +1,22 @@
 """Typed response models. Every model keeps the original payload in raw where useful."""
 
 from podscan_api.models.common import Category, IabCategory, Page, Pagination, Team
+from podscan_api.models.discovery import (
+    ChartCategory,
+    ChartShow,
+    Company,
+    CompanyEpisodeMention,
+    Country,
+    Entity,
+    EntityAppearance,
+    EntityAppearanceCounts,
+    Publisher,
+    Sponsor,
+    Topic,
+    TopicMomentum,
+    TopicOccurrence,
+    TopicRef,
+)
 from podscan_api.models.episode import (
     CompanyMention,
     Episode,
@@ -16,10 +32,28 @@ from podscan_api.models.podcast import (
     PodcastRef,
     SocialLink,
 )
+from podscan_api.models.team import (
+    Alert,
+    AlertMention,
+    PodcastList,
+    Report,
+    ReportItem,
+    ReportStatus,
+)
 
 __all__ = [
+    "Alert",
+    "AlertMention",
     "Category",
+    "ChartCategory",
+    "ChartShow",
+    "Company",
+    "CompanyEpisodeMention",
     "CompanyMention",
+    "Country",
+    "Entity",
+    "EntityAppearance",
+    "EntityAppearanceCounts",
     "Episode",
     "EpisodeMetadata",
     "EpisodePerson",
@@ -29,9 +63,19 @@ __all__ = [
     "Pagination",
     "PlatformRating",
     "Podcast",
+    "PodcastList",
     "PodcastReach",
     "PodcastRef",
+    "Publisher",
+    "Report",
+    "ReportItem",
+    "ReportStatus",
     "SocialLink",
+    "Sponsor",
     "SponsorSegment",
     "Team",
+    "Topic",
+    "TopicMomentum",
+    "TopicOccurrence",
+    "TopicRef",
 ]

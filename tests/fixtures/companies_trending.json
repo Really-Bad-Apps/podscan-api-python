@@ -1,0 +1,18 @@
+{
+  "window": "weekly",
+  "trending_companies": [
+    {
+      "company_id": "co_a2ejr7w9mawq35pn",
+      "name": "Brookfield Corp Ltd.",
+      "ticker": "BN",
+      "exchange": "NYSE",
+      "mentions": 424,
+      "episodes": 55,
+      "ad_mentions": 0,
+      "editorial_mentions": 424,
+      "previous_mentions": 0,
+      "momentum": null
+    }
+  ],
+  "count": 2
+}

@@ -1,13 +1,29 @@
 """Endpoint groups exposed as attributes of PodscanClient."""
 
 from podscan_api.resources.catalog import CategoriesResource, TeamsResource
+from podscan_api.resources.charts import ChartsResource
+from podscan_api.resources.discovery import (
+    CompaniesResource,
+    EntitiesResource,
+    PublishersResource,
+    SponsorsResource,
+    TopicsResource,
+)
 from podscan_api.resources.episodes import BulkEpisodesResult, EpisodesResource
 from podscan_api.resources.podcasts import PodcastsResource
+from podscan_api.resources.team import TeamResource
 
 __all__ = [
     "BulkEpisodesResult",
     "CategoriesResource",
+    "ChartsResource",
+    "CompaniesResource",
+    "EntitiesResource",
     "EpisodesResource",
     "PodcastsResource",
+    "PublishersResource",
+    "SponsorsResource",
+    "TeamResource",
     "TeamsResource",
+    "TopicsResource",
 ]

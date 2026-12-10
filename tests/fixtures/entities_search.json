@@ -1,0 +1,56 @@
+{
+  "entities": [
+    {
+      "entity_id": "en_yep6jgjwnmxdr498",
+      "entity_name": "Sam Altman",
+      "entity_type": "person",
+      "created_at": "2025-04-12T02:15:42+00:00",
+      "updated_at": "2026-12-09T11:17:13+00:00",
+      "company": "OpenAI",
+      "occupation": "CEO",
+      "industry": "Technology",
+      "url": null,
+      "appearances": {
+        "hosts_count": 22,
+        "guests_count": 141,
+        "sponsors_count": 0,
+        "producers_count": 0,
+        "mentions_count": 0,
+        "total_count": 163
+      },
+      "social_links": [
+        {
+          "platform": 0,
+          "url": "https://x.com/sama"
+        },
+        {
+          "platform": 1,
+          "url": "https://x.com/sama"
+        },
+        {
+          "platform": 2,
+          "url": "https://www.linkedin.com/in/ashwindamera/"
+        }
+      ],
+      "_search_highlight": {
+        "name": "<em>Sam</em> <em>Altman</em>",
+        "normalized_name": "<em>sam</em> <em>altman</em>"
+      }
+    }
+  ],
+  "pagination": {
+    "total": 31,
+    "per_page": 2,
+    "current_page": 1,
+    "last_page": 16
+  },
+  "filters": {
+    "query": "Sam Altman",
+    "type": null,
+    "role": null,
+    "min_appearances": null,
+    "search_fields": null,
+    "order_by": "best_match",
+    "order_dir": "desc"
+  }
+}

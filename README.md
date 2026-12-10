@@ -73,6 +73,28 @@ with PodscanClient.from_env() as client:
     print(client.last_rate_limit.remaining)
 ```
 
+### Discovery, charts and your team
+
+```python
+from podscan_api import EntitySearchParams, PageParams, SearchParams
+
+with PodscanClient.from_env() as client:
+    client.topics.trending("weekly", limit=10)
+    client.topics.search(SearchParams(query="artificial intelligence"))
+    people = client.entities.search(EntitySearchParams(query="Sam Altman", role="guest"))
+    client.entities.appearances(people.items[0].entity_id, PageParams(per_page=10))
+    client.sponsors.top(sort="rising", limit=20)       # then sponsors.get(s.sponsor_id)
+    client.companies.trending(window="weekly")
+    client.publishers.search(SearchParams(query="NPR"))
+    client.charts.trending("us")
+    client.charts.categories("apple", "us")
+
+    # Team endpoints use PODSCAN_TEAM_ID (read-only methods for now)
+    client.team.alerts()
+    client.team.lists()
+    client.team.reports()
+```
+
 All dates are Unix timestamps (UTC), in models and in parameters such as
 `since` / `before`. Every model keeps the original payload in `raw` for fields
 not modelled yet, and `client.get(path, params)` reaches any endpoint that has no

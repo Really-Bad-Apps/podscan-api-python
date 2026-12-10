@@ -1,0 +1,53 @@
+{
+  "topic": {
+    "topic_id": "tp_g6p3njrzy2lpbaz9",
+    "name": "european industrial artificial intelligence",
+    "occurrences_count": 1,
+    "latest_occurrence": "2026-12-10T18:03:12.000000Z",
+    "momentum": {
+      "daily_growth": 0,
+      "weekly_growth": 0,
+      "is_trending": false,
+      "current_velocity": {
+        "occurrences_last_hour": 1,
+        "occurrences_last_day": 1,
+        "occurrences_last_week": 0
+      }
+    },
+    "recent_occurrences": [
+      {
+        "episode_id": "ep_9lmar2op27zbx2nw",
+        "podcast_id": "pd_z3od9ww6pgk9vxa8",
+        "posted_at": "2026-12-10T17:57:32.000000Z",
+        "sentiment": {
+          "label": "Neutral",
+          "short": "",
+          "score": 0.1
+        }
+      }
+    ],
+    "related_topics": [
+      {
+        "topic_id": "tp_ql4obwr2q557nygj",
+        "name": "china industrial robot installations"
+      },
+      {
+        "topic_id": "tp_lzd7egykkpkek4j5",
+        "name": "data center energy consumption"
+      },
+      {
+        "topic_id": "tp_r26pn9wgy3pbl8aw",
+        "name": "european ai data centers"
+      },
+      {
+        "topic_id": "tp_6d8gb5ko3g69b3vz",
+        "name": "european tech creators coalition"
+      },
+      {
+        "topic_id": "tp_8kw3n445wvdnpgrm",
+        "name": "industrial ai applications"
+      }
+    ],
+    "lists": []
+  }
+}

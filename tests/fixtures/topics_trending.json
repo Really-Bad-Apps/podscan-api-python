@@ -1,0 +1,42 @@
+{
+  "topics": [
+    {
+      "topic_id": "tp_78kw3n4k5o4epgrm",
+      "name": "Jensen Huang",
+      "occurrences": 9456,
+      "momentum": {
+        "daily_growth": -0.43243243243243246,
+        "weekly_growth": -0.37735849056603776,
+        "is_trending": false,
+        "current_velocity": {
+          "occurrences_last_hour": 0,
+          "occurrences_last_day": 21,
+          "occurrences_last_week": 363
+        }
+      },
+      "related_topics": [
+        {
+          "topic_id": "tp_p96mn69v496gn3ad",
+          "name": "nvidia congressional testimony"
+        },
+        {
+          "topic_id": "tp_rg34bx5y66roeo8k",
+          "name": "nvidia senate testimony"
+        },
+        {
+          "topic_id": "tp_vj58n7dpj7j4nxay",
+          "name": "nvidia senate hearing"
+        },
+        {
+          "topic_id": "tp_m3jqnmdy9w8dn56g",
+          "name": "nvidia congressional hearing"
+        },
+        {
+          "topic_id": "tp_9l843depqrbqwmry",
+          "name": "nvidia"
+        }
+      ]
+    }
+  ],
+  "timeframe": "weekly"
+}

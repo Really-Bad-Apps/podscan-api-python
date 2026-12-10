@@ -1,0 +1,21 @@
+{
+  "sponsors": [
+    {
+      "entity_id": 120,
+      "api_id": "en_mjr6x5geeagly29w",
+      "name": "Shopify",
+      "url": "https://shopify.com",
+      "podcast_count": 12383,
+      "episode_count": 143359,
+      "total_prs": 10543894,
+      "reach_score": 11279536,
+      "last_seen": "2026-12-10 05:06:11",
+      "first_seen": "1991-04-16 02:52:00",
+      "platform": null,
+      "is_platform_profile": false
+    }
+  ],
+  "count": 2,
+  "sort": "reach",
+  "limit": "2"
+}

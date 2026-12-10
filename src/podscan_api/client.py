@@ -11,9 +11,16 @@ from podscan_api.config import PodscanConfig
 from podscan_api.exceptions import PodscanConfigError
 from podscan_api.resources import (
     CategoriesResource,
+    ChartsResource,
+    CompaniesResource,
+    EntitiesResource,
     EpisodesResource,
     PodcastsResource,
+    PublishersResource,
+    SponsorsResource,
+    TeamResource,
     TeamsResource,
+    TopicsResource,
 )
 from podscan_api.responses import ApiResponse, RateLimitInfo
 from podscan_api.transport import RequestSpec, Sleeper, Transport
@@ -27,7 +34,9 @@ class PodscanClient:
         with PodscanClient(PodscanConfig.from_env()) as client:
             page = client.episodes.search(EpisodeSearchParams(query="openai"))
 
-    Endpoint groups: podcasts, episodes, categories, teams. Endpoints without a
+    Endpoint groups: podcasts, episodes, categories, teams, topics, entities,
+    sponsors, companies, publishers, charts, and team (alerts, lists, reports for
+    the configured team ID). Endpoints without a
     typed wrapper yet are reachable through get() / request().
     """
 
@@ -43,6 +52,13 @@ class PodscanClient:
         self.episodes = EpisodesResource(self)
         self.categories = CategoriesResource(self)
         self.teams = TeamsResource(self)
+        self.topics = TopicsResource(self)
+        self.entities = EntitiesResource(self)
+        self.sponsors = SponsorsResource(self)
+        self.companies = CompaniesResource(self)
+        self.publishers = PublishersResource(self)
+        self.charts = ChartsResource(self)
+        self.team = TeamResource(self)
 
     @classmethod
     def from_env(cls) -> "PodscanClient":

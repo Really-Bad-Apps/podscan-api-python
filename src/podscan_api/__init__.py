@@ -25,10 +25,13 @@ from podscan_api.exceptions import (
     ServiceUnavailableError,
 )
 from podscan_api.params import (
+    EntitySearchParams,
     EpisodeSearchParams,
+    PageParams,
     PodcastEpisodesParams,
     PodcastSearchParams,
     RecentEpisodesParams,
+    SearchParams,
     TranscriptOptions,
 )
 from podscan_api.resources import BulkEpisodesResult
@@ -46,9 +49,11 @@ __all__ = [
     "ConcurrencyLimitError",
     "ConflictError",
     "DailyLimitError",
+    "EntitySearchParams",
     "EpisodeSearchParams",
     "InvalidRequestError",
     "NotFoundError",
+    "PageParams",
     "PerMinuteLimitError",
     "PermissionDeniedError",
     "PodscanAPIError",
@@ -63,6 +68,7 @@ __all__ = [
     "RateLimitInfo",
     "RecentEpisodesParams",
     "RequestSpec",
+    "SearchParams",
     "ServerError",
     "ServiceUnavailableError",
     "TranscriptOptions",

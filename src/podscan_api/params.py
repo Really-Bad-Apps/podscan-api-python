@@ -220,3 +220,60 @@ class RecentEpisodesParams:
         }
         params.update(self.transcript.to_params())
         return params
+
+
+@dataclass(frozen=True)
+class PageParams:
+    """Plain page / per_page for paged list endpoints."""
+
+    page: int | None = None
+    per_page: int | None = None
+
+    def to_params(self) -> dict[str, Any]:
+        return {"page": self.page, "per_page": self.per_page}
+
+
+@dataclass(frozen=True)
+class SearchParams:
+    """Full-text search over topics or publishers (order_by: best_match, name, ...)."""
+
+    query: str
+    page: int | None = None
+    per_page: int | None = None
+    order_by: str | None = None
+    order_dir: str | None = None
+
+    def to_params(self) -> dict[str, Any]:
+        return {
+            "query": self.query,
+            "page": self.page,
+            "per_page": self.per_page,
+            "order_by": self.order_by,
+            "order_dir": self.order_dir,
+        }
+
+
+@dataclass(frozen=True)
+class EntitySearchParams:
+    """GET /entities/search. entity_type: person | organization; role: host | guest | sponsor."""
+
+    query: str
+    entity_type: str | None = None
+    role: str | None = None
+    min_appearances: int | None = None
+    page: int | None = None
+    per_page: int | None = None
+    order_by: str | None = None
+    order_dir: str | None = None
+
+    def to_params(self) -> dict[str, Any]:
+        return {
+            "query": self.query,
+            "type": self.entity_type,
+            "role": self.role,
+            "min_appearances": self.min_appearances,
+            "page": self.page,
+            "per_page": self.per_page,
+            "order_by": self.order_by,
+            "order_dir": self.order_dir,
+        }

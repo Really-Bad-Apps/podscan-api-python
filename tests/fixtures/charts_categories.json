@@ -1,0 +1,25 @@
+{
+  "country": {
+    "code": "us",
+    "name": "United States"
+  },
+  "platform": "apple",
+  "categories": {
+    "all": {
+      "slug": "all",
+      "name": "Top Podcasts"
+    },
+    "arts": {
+      "slug": "arts",
+      "name": "Arts",
+      "subcategories": {
+        "books": "Books",
+        "design": "Design",
+        "fashion-beauty": "Fashion & Beauty",
+        "food": "Food",
+        "performing-arts": "Performing Arts",
+        "visual-arts": "Visual Arts"
+      }
+    }
+  }
+}

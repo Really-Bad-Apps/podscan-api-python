@@ -1,0 +1,53 @@
+{
+  "country": {
+    "code": "us",
+    "name": "United States"
+  },
+  "shows": [
+    {
+      "rank": 1,
+      "name": "Jocko Podcast",
+      "publisher": "Jocko DEFCOR Network",
+      "movement": "UP",
+      "updated_at": "2026-12-10T17:23:47+00:00",
+      "effective_date": "2026-12-10T17:23:47+00:00",
+      "end_date": null,
+      "podcast_id": "pd_ymlwx562bdyj8aop",
+      "thumbnail": "https://media.redcircle.com/images/2023/1/4/5/35354599-2e9b-472e-9aef-70f3fab4d81f_3524788-a5be-4d53-904e-d3e5fa39c0d9_cover_art1.jpg",
+      "audience_size": 1212000,
+      "rating": 30620,
+      "episode_count": 915,
+      "last_posted_at": 1796805012,
+      "frequency": "4.3807439824945",
+      "trending_score": 1.8433333333333333,
+      "platform": "apple",
+      "best_category": {
+        "category": "management",
+        "rank": 1
+      }
+    },
+    {
+      "rank": 1,
+      "name": "Matt and Shane's Secret Podcast",
+      "publisher": "Matt McCusker & Shane Gillis",
+      "movement": "UP",
+      "updated_at": "2026-12-10T17:29:19+00:00",
+      "effective_date": "2026-12-10T17:29:19+00:00",
+      "end_date": null,
+      "podcast_id": "pd_4evzb9qrkylj873g",
+      "thumbnail": "https://megaphone-images.spotifycdn.com/podcasts/b38b7390-de88-11ef-906f-97532119452a/image/af71cf4472ef1c1891c3cf2583a17755.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "audience_size": 1117500,
+      "rating": 11580,
+      "episode_count": 397,
+      "last_posted_at": 1796821200,
+      "frequency": "6.7929292929293",
+      "trending_score": 1.8433333333333333,
+      "platform": "apple",
+      "best_category": {
+        "category": "comedy-interviews",
+        "rank": 1
+      }
+    }
+  ],
+  "updated_at": "2026-12-10T17:36:03+00:00"
+}

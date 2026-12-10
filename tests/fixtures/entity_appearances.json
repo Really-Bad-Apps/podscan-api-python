@@ -1,0 +1,367 @@
+{
+  "entity": {
+    "entity_id": "en_yep6jgjwnmxdr498",
+    "entity_name": "Sam Altman",
+    "entity_type": "person",
+    "created_at": "2025-04-12T02:15:42+00:00",
+    "updated_at": "2026-12-09T11:17:13+00:00",
+    "company": "OpenAI",
+    "occupation": "CEO",
+    "industry": "Technology",
+    "url": null,
+    "social_links": [
+      {
+        "platform": 0,
+        "url": "https://x.com/sama"
+      },
+      {
+        "platform": 1,
+        "url": "https://x.com/sama"
+      },
+      {
+        "platform": 2,
+        "url": "https://www.linkedin.com/in/ashwindamera/"
+      }
+    ]
+  },
+  "appearances": [
+    {
+      "appearance_id": "ap_zkvogjjw55x7g82e",
+      "role": "guest",
+      "episode": {
+        "episode_fully_processed": true,
+        "episode_analysis_status": "done",
+        "retranscribed": false,
+        "is_diarized": true,
+        "episode_id": "ep_dmnpjzw4yp7vj8oe",
+        "episode_guid": "126df39e-a451-11f1-a823-7f94c2336af4",
+        "episode_guid_is_uuid": true,
+        "episode_title": "GPT 5.5 Arrives, DeepSeek V4 Drops, and the Compute War Intensifies",
+        "episode_title_display": "GPT 5.5 Arrives, DeepSeek V4 Drops, and the Compute War Intensifies",
+        "episode_url": "https://traffic.megaphone.fm/HD4165806742.mp3",
+        "episode_audio_url": "https://traffic.megaphone.fm/HD4165806742.mp3",
+        "episode_audio_url_normalized": "traffic.megaphone.fm/hd4165806742.mp3",
+        "audio_removed": false,
+        "audio_removed_since": null,
+        "episode_image_url": "https://megaphone.imgix.net/podcasts/126df39e-a451-11f1-a823-7f94c2336af4/image/6dc4ef24f0f2bbc6b3592a9d3cf5942b.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+        "episode_duration": 1518,
+        "episode_word_count": 4272,
+        "episode_categories": [
+          {
+            "category_id": "ct_6olr4e5ek5b7yj2a",
+            "category_name": "education"
+          },
+          {
+            "category_id": "ct_2v89gony7jnrqj3d",
+            "category_name": "news"
+          },
+          {
+            "category_id": "ct_3krv4dnrrqn79l6o",
+            "category_name": "technology"
+          }
+        ],
+        "episode_iab_category": {
+          "iab_category_id": "ic_36odkawbbpa5rlbp",
+          "unique_id": "597",
+          "name": "Artificial Intelligence",
+          "tier_path": "Technology & Computing > Artificial Intelligence",
+          "confidence": "0.9100",
+          "reason": "The sustained subject is comparative analysis of current AI models, their capabilities, benchmarks, costs, and compute infrastructure, rather than any one sponsor or passing reference."
+        },
+        "episode_has_guests": true,
+        "episode_has_sponsors": true,
+        "created_at": "2026-09-10T16:53:09+00:00",
+        "updated_at": "2026-12-09T12:38:09+00:00",
+        "posted_at": "2026-09-10T16:24:32+00:00",
+        "episode_transcript": "[00:00:00.000 --> 00:00:27.760] [SPEAKER_00] In the last 20 hours in AI, we have gotten two new models that could influence how a billion people use AI. In my mind, GBT 5.5 is OpenAI's all-out attempt to keep the AI crown from slipping to anthropic, while today's DeepSeek V4 is China's answer to bot",
+        "episode_transcript_word_level_timestamps": null,
+        "episode_description": "GPT 5.5 full analysis, plus DeepSeek V4 paper highlights, comparisons with Mythos, a vibe-coded game w/ GPT Image 2, and 50 data-points you wouldn’t get from just reading the headlines.https://80000hours.org/aiexplainedCheck out my fast-growing (!) app, free to use, and code INSIDER15 for paid tiers",
+        "episode_permalink": "https://traffic.megaphone.fm/HD4165806742.mp3",
+        "episode_apple_url": null,
+        "episode_spotify_url": null,
+        "podcast": {
+          "podcast_id": "pd_ely658mwxqojq7ng",
+          "podcast_name": "AI Explained",
+          "podcast_name_display": "AI Explained",
+          "podcast_url": null,
+          "podcast_reach_score": 18
+        },
+        "metadata": {
+          "hosts": [
+            {
+              "host_name": "Philip",
+              "host_company": "AI Explained",
+              "host_social_media_links": null,
+              "speaker_label": "SPEAKER_00"
+            }
+          ],
+          "guests": [
+            {
+              "guest_name": "Sam Altman",
+              "guest_company": "OpenAI",
+              "guest_social_media_links": null,
+              "guest_industry": "Artificial Intelligence",
+              "guest_occupation": "CEO",
+              "speaker_label": "SPEAKER_02"
+            },
+            {
+              "guest_name": "Greg Brockman",
+              "guest_company": "OpenAI",
+              "guest_social_media_links": null,
+              "guest_industry": "Artificial Intelligence",
+              "guest_occupation": "President",
+              "speaker_label": "SPEAKER_03"
+            }
+          ],
+          "sponsors": [
+            {
+              "sponsor_url": "https://80000hours.org/aiexplained",
+              "sponsor_name": "80,000 Hours",
+              "sponsor_is_commercial": true,
+              "sponsor_product_mentioned": "Podcast and career resources",
+              "speaker_label": null
+            }
+          ],
+          "speakers": {
+            "SPEAKER_00": "Philip",
+            "SPEAKER_02": "Sam Altman",
+            "SPEAKER_03": "Greg Brockman"
+          },
+          "has_hosts": true,
+          "has_guests": true,
+          "has_sponsors": true,
+          "is_branded": true,
+          "is_branded_confidence_score": 0.95,
+          "is_branded_confidence_reason": "This is the AI Explained show, presented by its host, and the episode promotes the host's app and Patreon alongside a custom 80,000 Hours link.",
+          "summary_keywords": [
+            "GPT-5.5 benchmarks",
+            "DeepSeek V4",
+            "AI model performance per dollar",
+            "Claude Opus 4.7 comparisons",
+            "Mythos cybersecurity capabilities",
+            "AI hallucination rates",
+            "recursive self-improvement evaluations",
+            "DeepSeek V4 million-token context",
+            "Chinese-language professional benchmarks",
+            "GPT-5.5 vibe-coded adventure game",
+            "GPT Image 2",
+            "AI compute scarcity",
+            "AI automation of white-collar work"
+          ],
+          "summary_long": "AI Explained host Philip compares GPT-5.5 with Anthropic’s Claude Opus and Mythos and Google’s Gemini, weighing benchmark results, hallucinations, cybersecurity capabilities, and performance per dollar. He reviews DeepSeek V4’s long-context design, open weights, Chinese-language professional benchma",
+          "summary_short": "The host analyzes GPT-5.5 and DeepSeek V4 against competing AI models, exploring benchmark performance, coding, safety, and the compute constraints shaping AI development.",
+          "first_occurences": [
+            {
+              "type": "host",
+              "value": "Philip",
+              "first_occurence": "00:00:00"
+            },
+            {
+              "type": "guest",
+              "value": "Sam Altman",
+              "first_occurence": "00:06:04"
+            },
+            {
+              "type": "guest",
+              "value": "Greg Brockman",
+              "first_occurence": "00:22:26"
+            },
+            {
+              "type": "sponsor",
+              "value": "80,000 Hours",
+              "first_occurence": "00:16:44"
+            },
+            {
+              "type": "keyword",
+              "value": "GPT-5.5 benchmarks",
+              "first_occurence": "00:00:56"
+            },
+            {
+              "type": "keyword",
+              "value": "DeepSeek V4",
+              "first_occurence": "00:00:00"
+            },
+            {
+              "type": "keyword",
+              "value": "AI model performance per dollar",
+              "first_occurence": "00:03:38"
+            },
+            {
+              "type": "keyword",
+              "value": "Claude Opus 4.7 comparisons",
+              "first_occurence": "00:01:24"
+            },
+            {
+              "type": "keyword",
+              "value": "Mythos cybersecurity capabilities",
+              "first_occurence": "00:04:37"
+            },
+            {
+              "type": "keyword",
+              "value": "AI hallucination rates",
+              "first_occurence": "00:06:39"
+            },
+            {
+              "type": "keyword",
+              "value": "recursive self-improvement evaluations",
+              "first_occurence": "00:11:45"
+            },
+            {
+              "type": "keyword",
+              "value": "DeepSeek V4 million-token context",
+              "first_occurence": "00:14:04"
+            },
+            {
+              "type": "keyword",
+              "value": "Chinese-language professional benchmarks",
+              "first_occurence": "00:15:49"
+            },
+            {
+              "type": "keyword",
+              "value": "GPT-5.5 vibe-coded adventure game",
+              "first_occurence": "00:18:11"
+            },
+            {
+              "type": "keyword",
+              "value": "GPT Image 2",
+              "first_occurence": "00:18:38"
+            },
+            {
+              "type": "keyword",
+              "value": "AI compute scarcity",
+              "first_occurence": "00:21:25"
+            },
+            {
+              "type": "keyword",
+              "value": "AI automation of white-collar work",
+              "first_occurence": "00:24:14"
+            }
+          ],
+          "brand_safety": {
+            "framework": "GARM",
+            "risk_level": "low",
+            "recommendation": "safe_with_caution",
+            "categories": [
+              {
+                "name": "Adult & Explicit Sexual Content",
+                "evidence": [],
+                "reasoning": null,
+                "risk_level": "none"
+              },
+              {
+                "name": "Arms & Ammunition",
+                "evidence": [],
+                "reasoning": null,
+                "risk_level": "none"
+              },
+              {
+                "name": "Crime & Harmful acts to individuals and Society, Human Right Violations",
+                "evidence": [],
+                "reasoning": "Cybersecurity risks and autonomous attack capabilities are discussed analytically, without instructions or encouragement to commit harmful acts.",
+                "risk_level": "low"
+              },
+              {
+                "name": "Death, Injury or Military Conflict",
+                "evidence": [],
+                "reasoning": null,
+                "risk_level": "none"
+              },
+              {
+                "name": "Online piracy",
+                "evidence": [],
+                "reasoning": null,
+                "risk_level": "none"
+              },
+              {
+                "name": "Hate speech & acts of aggression",
+                "evidence": [],
+                "reasoning": null,
+                "risk_level": "none"
+              },
+              {
+                "name": "Obscenity and Profanity",
+                "evidence": [],
+                "reasoning": null,
+                "risk_level": "none"
+              },
+              {
+                "name": "Illegal Drugs/Tobacco/e-cigarettes/Vaping/Alcohol",
+                "evidence": [],
+                "reasoning": null,
+                "risk_level": "none"
+              },
+              {
+                "name": "Spam or Harmful Content",
+                "evidence": [],
+                "reasoning": null,
+                "risk_level": "none"
+              },
+              {
+                "name": "Terrorism",
+                "evidence": [],
+                "reasoning": null,
+                "risk_level": "none"
+              },
+              {
+                "name": "Debated Sensitive Social Issue",
+                "evidence": [],
+                "reasoning": null,
+                "risk_level": "none"
+              },
+              {
+                "name": "Misinformation",
+                "evidence": [],
+                "reasoning": null,
+                "risk_level": "none"
+              }
+            ]
+          },
+          "producer": [],
+          "has_producer": false,
+          "podcast_network": [],
+          "has_podcast_network": false
+        },
+        "topics": [
+          {
+            "topic_id": "tp_2jpmbakr36krnqza",
+            "topic_name_normalized": "gpt-55 benchmarks",
+            "topic_name": "GPT-5.5 benchmarks",
+            "sentiment": {
+              "label": "Slightly positive",
+              "short": "+",
+              "score": 0.2
+            }
+          }
+        ],
+        "companies": [],
+        "sponsor_segments": [
+          {
+            "sponsor_name": "80,000 Hours",
+            "sponsor_entity_id": "en_kqa5gqwpk9vg6vr3",
+            "segment_type": "host_read",
+            "start_timestamp": "00:16:44",
+            "end_timestamp": "00:17:41.800",
+            "confidence": "high",
+            "transcript_content": "It's live on my own app, lmcouncil.ai, but the API is clearly so busy that half the time you get a model busy message. If you do need to wait then let me recommend the 80,000 hours podcast. In particular an episode from 48 hours ago with Will McCaskill. This episode happens to be about the AI intell"
+          }
+        ],
+        "listener_engagement": null,
+        "youtube_video": null
+      },
+      "metadata": {
+        "company": "OpenAI",
+        "industry": "Artificial Intelligence",
+        "occupation": "CEO",
+        "social_links": [],
+        "speaker_label": "SPEAKER_02"
+      },
+      "created_at": "2026-12-09T11:17:12+00:00"
+    }
+  ],
+  "pagination": {
+    "total": 163,
+    "per_page": 2,
+    "current_page": 1,
+    "last_page": 82
+  }
+}
