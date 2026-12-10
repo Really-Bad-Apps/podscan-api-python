@@ -5,6 +5,7 @@ from typing import Any
 from podscan_api.exceptions import NotFoundError
 from podscan_api.models._parse import as_dict
 from podscan_api.models.common import Page, parse_items
+from podscan_api.models.audience import Demographics, PodcastBrandSafety
 from podscan_api.models.episode import Episode
 from podscan_api.models.overlap import AudienceOverlap, PodcastRankings
 from podscan_api.models.people import LatestGuests, LatestSponsors, PodcastAnalysis
@@ -106,6 +107,18 @@ class PodcastsResource(Resource):
         None when the podcast has no sponsored episode."""
         data = self._optional(f"/podcasts/{podcast_id}/latest/sponsor")
         return LatestSponsors.from_dict(data) if data else None
+
+    def demographics(self, podcast_id: str) -> Demographics | None:
+        """GET /podcasts/{podcast}/demographics: estimated audience profile across
+        recent episodes. None when Podscan has no demographics for the show (404)."""
+        data = self._get_object(f"/podcasts/{podcast_id}/demographics")
+        return Demographics.from_dict(data) if data else None
+
+    def brand_safety(self, podcast_id: str) -> PodcastBrandSafety | None:
+        """GET /podcasts/{podcast}/brand-safety: GARM categories from the latest
+        assessed episode, plus a risk summary over the last 10. None on 404."""
+        data = self._get_object(f"/podcasts/{podcast_id}/brand-safety")
+        return PodcastBrandSafety.from_dict(data) if data else None
 
     def _optional(self, path: str) -> dict[str, Any] | None:
         """A flat object, or None on 404 or when the payload names no episode."""

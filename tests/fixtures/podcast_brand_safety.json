@@ -1,0 +1,60 @@
+{
+  "framework": "GARM",
+  "podcast_id": "pd_ymlwx562bdyj8aop",
+  "podcast_name": "Jocko Podcast",
+  "aggregation": {
+    "episode_count": 10,
+    "max_risk_level": "medium",
+    "most_common_recommendation": "safe_with_caution",
+    "risk_distribution": {
+      "medium": 3,
+      "low": 4,
+      "none": 3
+    }
+  },
+  "categories": [
+    {
+      "name": "Adult & Explicit Sexual Content",
+      "evidence": [],
+      "reasoning": null,
+      "risk_level": "none"
+    },
+    {
+      "name": "Arms & Ammunition",
+      "evidence": [],
+      "reasoning": null,
+      "risk_level": "none"
+    },
+    {
+      "name": "Crime & Harmful acts to individuals and Society, Human Right Violations",
+      "evidence": {
+        "excerpts": [
+          "Excerpt 1",
+          "Excerpt 2"
+        ],
+        "timestamps": [
+          "01:16:11",
+          "04:14:41"
+        ]
+      },
+      "reasoning": "The guest recounts being assaulted as a teenager, fights, and an altercation with a skate-park visitor. These are personal recollections, not encouragement or operational guidance.",
+      "risk_level": "medium"
+    },
+    {
+      "name": "Death, Injury or Military Conflict",
+      "evidence": {
+        "excerpts": [
+          "Excerpt 1",
+          "Excerpt 2"
+        ],
+        "timestamps": [
+          "03:17:49",
+          "03:21:39"
+        ]
+      },
+      "reasoning": "The guest describes multiple injuries, a serious fracture, and a hockey teammate who died after a fight-related fall. The discussion is retrospective and non-graphic, but the injury and death references merit caution.",
+      "risk_level": "medium"
+    }
+  ],
+  "note": "Category data represents the most recent episode assessment. Aggregation represents data from the last 10 episodes with brand safety assessments."
+}

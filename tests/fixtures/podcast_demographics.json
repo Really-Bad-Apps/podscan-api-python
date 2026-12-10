@@ -1,0 +1,226 @@
+{
+  "episodes_analyzed": 12,
+  "total_episodes": 12,
+  "age": "35-44",
+  "gender_skew": "mostly_male",
+  "purchasing_power": "high",
+  "education_level": "high",
+  "engagement_level": "high",
+  "age_distribution": [
+    {
+      "age": "0-18",
+      "percentage": 1.1
+    },
+    {
+      "age": "18-24",
+      "percentage": 4.8
+    },
+    {
+      "age": "25-34",
+      "percentage": 19.5
+    },
+    {
+      "age": "35-44",
+      "percentage": 43.2
+    },
+    {
+      "age": "45-54",
+      "percentage": 19.9
+    },
+    {
+      "age": "55-64",
+      "percentage": 9.2
+    },
+    {
+      "age": "65+",
+      "percentage": 2.3
+    }
+  ],
+  "age_gender_distribution": [
+    {
+      "age": "0-18",
+      "gender": "male",
+      "percentage": 0.7
+    },
+    {
+      "age": "0-18",
+      "gender": "female",
+      "percentage": 0.4
+    },
+    {
+      "age": "18-24",
+      "gender": "male",
+      "percentage": 3.2
+    },
+    {
+      "age": "18-24",
+      "gender": "female",
+      "percentage": 1.6
+    },
+    {
+      "age": "25-34",
+      "gender": "male",
+      "percentage": 12.3
+    },
+    {
+      "age": "25-34",
+      "gender": "female",
+      "percentage": 7.3
+    },
+    {
+      "age": "35-44",
+      "gender": "male",
+      "percentage": 30.5
+    },
+    {
+      "age": "35-44",
+      "gender": "female",
+      "percentage": 12.6
+    },
+    {
+      "age": "45-54",
+      "gender": "male",
+      "percentage": 14.1
+    },
+    {
+      "age": "45-54",
+      "gender": "female",
+      "percentage": 5.8
+    },
+    {
+      "age": "55-64",
+      "gender": "male",
+      "percentage": 6.5
+    },
+    {
+      "age": "55-64",
+      "gender": "female",
+      "percentage": 2.7
+    },
+    {
+      "age": "65+",
+      "gender": "male",
+      "percentage": 1.5
+    },
+    {
+      "age": "65+",
+      "gender": "female",
+      "percentage": 0.8
+    }
+  ],
+  "geographic_distribution": [
+    {
+      "region": "North America",
+      "percentage": 70.6
+    },
+    {
+      "region": "Europe",
+      "percentage": 14.3
+    },
+    {
+      "region": "Australia/Oceania",
+      "percentage": 4.7
+    },
+    {
+      "region": "Asia",
+      "percentage": 5.6
+    },
+    {
+      "region": "South America",
+      "percentage": 3.3
+    },
+    {
+      "region": "Africa",
+      "percentage": 1.5
+    }
+  ],
+  "professional_industry": [
+    {
+      "industry": "Skateboarding and Action Sports",
+      "percentage": 3.4
+    },
+    {
+      "industry": "Military and Defense",
+      "percentage": 2.5
+    },
+    {
+      "industry": "Fitness and Outdoor Recreation",
+      "percentage": 1.9
+    },
+    {
+      "industry": "Music and Entertainment",
+      "percentage": 1.3
+    }
+  ],
+  "family_status_distribution": [
+    {
+      "status": "single_no_children",
+      "percentage": 12.8
+    },
+    {
+      "status": "married_no_children",
+      "percentage": 24.5
+    },
+    {
+      "status": "single_parent",
+      "percentage": 5.4
+    },
+    {
+      "status": "married_with_children",
+      "percentage": 43.2
+    },
+    {
+      "status": "empty_nester",
+      "percentage": 14.1
+    }
+  ],
+  "technology_adoption": {
+    "profile": "early_majority",
+    "confidence_score": 0.67,
+    "reasoning": "The episode discusses established cinematic techniques and modern promotional tools, indicating adoption by a broad professional audience."
+  },
+  "content_habits": {
+    "primary_platforms": [
+      "Spotify",
+      "YouTube",
+      "Apple Podcasts",
+      "Instagram",
+      "LinkedIn"
+    ],
+    "content_frequency": "weekly",
+    "preferred_formats": [
+      "audio",
+      "articles",
+      "long_video",
+      "newsletters",
+      "short_video"
+    ],
+    "consumption_context": [
+      "commuting",
+      "working",
+      "relaxing",
+      "exercising",
+      "professional development time"
+    ]
+  },
+  "ideological_leaning": {
+    "spectrum": "center",
+    "confidence_score": 0.53,
+    "polarization_level": "low",
+    "reasoning": "The episode emphasizes personal responsibility, career development, and family roles without sustained partisan or policy argument; a specific political leaning is not reliably inferable."
+  },
+  "living_environment": {
+    "urban": 36,
+    "suburban": 47,
+    "rural": 17,
+    "confidence_score": 0.64,
+    "reasoning": "Professional audience likely concentrated in suburban/urban settings."
+  },
+  "brand_relationship": {
+    "loyalty_level": "high",
+    "price_sensitivity": "low",
+    "brand_switching_frequency": "low",
+    "advocacy_potential": "high",
+    "reasoning": "The show promotes a connected set of host-affiliated brands and describes products enthusiastically, which may resonate with loyal listeners. Audience willingness to pay or switch brands is not directly established, so price sensitivity is estimated as moderate."
+  }
+}

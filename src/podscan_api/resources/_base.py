@@ -3,6 +3,7 @@
 from collections.abc import Callable, Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
+from podscan_api.exceptions import NotFoundError
 from podscan_api.models._parse import as_dict
 from podscan_api.models.common import Page, Pagination, parse_items
 from podscan_api.responses import ApiResponse
@@ -35,6 +36,15 @@ class Resource:
 
     def _get(self, path: str, params: Mapping[str, Any] | None = None) -> ApiResponse:
         return self._client.get(path, params)
+
+    def _get_object(self, path: str) -> dict[str, Any] | None:
+        """The payload as a dict, or None on 404 (Podscan's "no data" answer)."""
+        try:
+            response = self._get(path)
+        except NotFoundError:
+            return None
+        data = response.data
+        return data if isinstance(data, dict) and data else None
 
     def _post(self, path: str, json_body: Any, idempotent: bool = False) -> ApiResponse:
         spec = RequestSpec(method="POST", path=path, json_body=json_body, idempotent=idempotent)

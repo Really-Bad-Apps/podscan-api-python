@@ -7,6 +7,7 @@ from typing import Any
 from podscan_api.models._parse import as_dict, get_str_list
 from podscan_api.models.common import Page, parse_items
 from podscan_api.exceptions import NotFoundError
+from podscan_api.models.audience import Demographics, EpisodeBrandSafety
 from podscan_api.models.episode import Episode
 from podscan_api.models.lookup import EnclosureLookup, FeedLookup
 from podscan_api.models.people import EpisodeEntities
@@ -90,6 +91,21 @@ class EpisodesResource(Resource):
         e.g. "guest"; the other groups then come back empty."""
         response = self._get(f"/episodes/{episode_id}/entities", {"role": role})
         return EpisodeEntities.from_dict(as_dict(response.data))
+
+    def demographics(self, episode_id: str) -> Demographics | None:
+        """GET /episodes/{episode}/demographics: estimated audience for one episode,
+        with a reason for each headline field. None when not analysed (404)."""
+        data = self._get_object(f"/episodes/{episode_id}/demographics")
+        if data is None:
+            return None
+        inner = unwrap_object(data, "demographics")
+        return Demographics.from_dict(inner) if inner else None
+
+    def brand_safety(self, episode_id: str) -> EpisodeBrandSafety | None:
+        """GET /episodes/{episode}/brand-safety: GARM assessment of one episode.
+        None when the episode has not been assessed (404)."""
+        data = self._get_object(f"/episodes/{episode_id}/brand-safety")
+        return EpisodeBrandSafety.from_dict(data) if data else None
 
     def find_by_enclosure_urls(
         self, enclosure_urls: list[str], fuzzy_match: bool | None = None

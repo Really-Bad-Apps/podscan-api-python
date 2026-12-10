@@ -116,6 +116,31 @@ with PodscanClient.from_env() as client:
     print(top.total_count, [p.podcast_name for p in top.podcasts])
 ```
 
+### Audience demographics and brand safety
+
+Podscan's estimates, not measured audience data. Each method returns None when
+Podscan has nothing for that show or episode yet.
+
+```python
+with PodscanClient.from_env() as client:
+    audience = client.podcasts.demographics("pd_...")
+    if audience:
+        print(audience.age, audience.gender_skew, audience.purchasing_power)
+        for share in audience.geographic_distribution:
+            print(share.label, share.percentage)
+
+    safety = client.podcasts.brand_safety("pd_...")   # GARM, last 10 assessed episodes
+    if safety:
+        print(safety.aggregation.max_risk_level, safety.aggregation.most_common_recommendation)
+
+    client.episodes.demographics("ep_...")            # adds a reason per headline field
+    verdict = client.episodes.brand_safety("ep_...")
+    if verdict:
+        print(verdict.overall.advertiser_recommendation)
+        for category in verdict.categories:
+            print(category.name, category.risk_level, category.timestamps)
+```
+
 ### Discovery, charts and your team
 
 ```python

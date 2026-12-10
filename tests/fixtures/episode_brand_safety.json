@@ -1,0 +1,51 @@
+{
+  "framework": "GARM",
+  "episode_id": "ep_dm5bxopg3ygljg2k",
+  "episode_title": "569: Behave Your Way Into Becoming Who You Want To Be. With John Grover",
+  "podcast_id": "pd_ymlwx562bdyj8aop",
+  "podcast_name": "Jocko Podcast",
+  "overall_assessment": {
+    "reasoning": "The interview includes a sustained, non-gratuitous account of a grizzly bear attack with injuries, fear, and the perceived possibility of death. It is autobiographical and not celebratory, but the graphic injury descriptions warrant caution for advertisers.",
+    "risk_level": "medium",
+    "advertiser_reasoning": "The episode is predominantly a personal and professional interview, but the graphic bear-attack narrative and occasional strong profanity may be unsuitable for some brand placements. Consider advertiser tolerance for injury descriptions and language.",
+    "advertiser_recommendation": "safe_with_caution"
+  },
+  "categories": [
+    {
+      "name": "Adult & Explicit Sexual Content",
+      "evidence": [],
+      "reasoning": null,
+      "risk_level": "none"
+    },
+    {
+      "name": "Arms & Ammunition",
+      "evidence": [],
+      "reasoning": null,
+      "risk_level": "none"
+    },
+    {
+      "name": "Crime & Harmful acts to individuals and Society, Human Right Violations",
+      "evidence": [],
+      "reasoning": null,
+      "risk_level": "none"
+    },
+    {
+      "name": "Death, Injury or Military Conflict",
+      "evidence": {
+        "excerpts": [
+          "Excerpt 1",
+          "Excerpt 2",
+          "Excerpt 3"
+        ],
+        "timestamps": [
+          "00:49:05",
+          "00:50:30",
+          "00:56:11"
+        ]
+      },
+      "reasoning": "The guest gives a detailed account of a grizzly bear mauling, describing serious wounds, screams, and his belief that he and others might die. The discussion is reflective rather than celebratory, but the injury narrative is intense.",
+      "risk_level": "medium"
+    }
+  ],
+  "assessed_at": "2026-12-02T08:15:41+00:00"
+}

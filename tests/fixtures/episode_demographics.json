@@ -1,0 +1,223 @@
+{
+  "demographics": {
+    "age": "35-44",
+    "age_reason": "The career, entrepreneurship, family, and outdoor-adventure themes are most likely to appeal to adults, especially people established in their careers; younger adults may also engage with the discipline and sport stories.",
+    "gender_skew": "mostly male",
+    "content_habits": {
+      "content_frequency": "weekly",
+      "preferred_formats": [
+        "audio",
+        "long_video"
+      ],
+      "primary_platforms": [
+        "Spotify",
+        "YouTube"
+      ],
+      "consumption_context": [
+        "commuting",
+        "working",
+        "exercising"
+      ]
+    },
+    "education_level": "high",
+    "age_distribution": [
+      {
+        "age": "0-18",
+        "percentage": 3
+      },
+      {
+        "age": "18-24",
+        "percentage": 11
+      },
+      {
+        "age": "25-34",
+        "percentage": 26
+      },
+      {
+        "age": "35-44",
+        "percentage": 29
+      },
+      {
+        "age": "45-54",
+        "percentage": 19
+      },
+      {
+        "age": "55-64",
+        "percentage": 10
+      },
+      {
+        "age": "65+",
+        "percentage": 2
+      }
+    ],
+    "engagement_level": "high",
+    "purchasing_power": "medium",
+    "brand_relationship": {
+      "reasoning": "The show promotes a connected set of host-affiliated brands and describes products enthusiastically, which may resonate with loyal listeners. Audience willingness to pay or switch brands is not directly established, so price sensitivity is estimated as moderate.",
+      "loyalty_level": "high",
+      "price_sensitivity": "medium",
+      "advocacy_potential": "high",
+      "brand_switching_frequency": "low"
+    },
+    "gender_skew_reason": "The interview and its host-led discussion of wrestling, outdoor adventure, business, and military-influenced discipline are likely to attract a male-skewing audience, though the topics are not exclusive to men.",
+    "living_environment": {
+      "rural": 22,
+      "urban": 29,
+      "suburban": 49,
+      "reasoning": "The audience likely includes suburban professionals and urban business workers alongside people drawn to rural and outdoor lifestyles; the transcript provides limited direct audience-location evidence.",
+      "confidence_score": 0.48
+    },
+    "ideological_leaning": {
+      "spectrum": "center",
+      "reasoning": "The episode emphasizes personal responsibility, career development, and family roles without sustained partisan or policy argument; a specific political leaning is not reliably inferable.",
+      "confidence_score": 0.38,
+      "polarization_level": "low"
+    },
+    "technology_adoption": {
+      "profile": "early_majority",
+      "reasoning": "The episode includes listeners interested in technology careers and business systems, but its dominant appeal is practical self-improvement and outdoor activity rather than technology innovation itself.",
+      "confidence_score": 0.66
+    },
+    "professional_industry": [
+      {
+        "industry": "Technology Services and Managed IT",
+        "percentage": 22
+      },
+      {
+        "industry": "Entrepreneurship and Small Business",
+        "percentage": 20
+      },
+      {
+        "industry": "Military, Defense, and Leadership Training",
+        "percentage": 16
+      },
+      {
+        "industry": "Outdoor Recreation and Adventure Sports",
+        "percentage": 14
+      }
+    ],
+    "education_level_reason": "The guest discusses business operations, technology work, career decisions, and a structured framework for work and skill development, suggesting an audience with moderate-to-high familiarity with professional topics.",
+    "age_gender_distribution": [
+      {
+        "age": "0-18",
+        "gender": "male",
+        "percentage": 2
+      },
+      {
+        "age": "0-18",
+        "gender": "female",
+        "percentage": 1
+      },
+      {
+        "age": "18-24",
+        "gender": "male",
+        "percentage": 7
+      },
+      {
+        "age": "18-24",
+        "gender": "female",
+        "percentage": 4
+      },
+      {
+        "age": "25-34",
+        "gender": "male",
+        "percentage": 17
+      },
+      {
+        "age": "25-34",
+        "gender": "female",
+        "percentage": 9
+      },
+      {
+        "age": "35-44",
+        "gender": "male",
+        "percentage": 19
+      },
+      {
+        "age": "35-44",
+        "gender": "female",
+        "percentage": 10
+      },
+      {
+        "age": "45-54",
+        "gender": "male",
+        "percentage": 13
+      },
+      {
+        "age": "45-54",
+        "gender": "female",
+        "percentage": 6
+      },
+      {
+        "age": "55-64",
+        "gender": "male",
+        "percentage": 7
+      },
+      {
+        "age": "55-64",
+        "gender": "female",
+        "percentage": 3
+      },
+      {
+        "age": "65+",
+        "gender": "male",
+        "percentage": 1
+      },
+      {
+        "age": "65+",
+        "gender": "female",
+        "percentage": 1
+      }
+    ],
+    "engagement_level_reason": "The long-form interview uses detailed autobiographical stories and practical lessons, likely encouraging attentive listening among a highly invested audience.",
+    "geographic_distribution": [
+      {
+        "region": "North America",
+        "percentage": 82
+      },
+      {
+        "region": "Europe",
+        "percentage": 7
+      },
+      {
+        "region": "Australia/Oceania",
+        "percentage": 4
+      },
+      {
+        "region": "Asia",
+        "percentage": 4
+      },
+      {
+        "region": "South America",
+        "percentage": 2
+      },
+      {
+        "region": "Africa",
+        "percentage": 1
+      }
+    ],
+    "purchasing_power_reason": "The episode's professional listeners likely include entrepreneurs, managers, and established workers; sponsored premium outdoor equipment and nutrition products also suggest some discretionary spending, though the audience is broad.",
+    "family_status_distribution": [
+      {
+        "status": "single_no_children",
+        "percentage": 16
+      },
+      {
+        "status": "married_no_children",
+        "percentage": 19
+      },
+      {
+        "status": "single_parent",
+        "percentage": 9
+      },
+      {
+        "status": "married_with_children",
+        "percentage": 43
+      },
+      {
+        "status": "empty_nester",
+        "percentage": 13
+      }
+    ]
+  }
+}
