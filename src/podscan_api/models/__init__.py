@@ -62,7 +62,7 @@ from podscan_api.models.exports import (
     ExportDelivery,
     ExportFormat,
 )
-from podscan_api.models.lookup import EnclosureLookup, FeedLookup
+from podscan_api.models.lookup import EnclosureLookup, FeedBatchResult, FeedLookup
 from podscan_api.models.overlap import (
     AudienceOverlap,
     OverlapResult,
@@ -144,6 +144,7 @@ __all__ = [
     "EpisodeTopic",
     "ExportDelivery",
     "ExportFormat",
+    "FeedBatchResult",
     "FeedLookup",
     "HeadlineReasons",
     "IabCategory",

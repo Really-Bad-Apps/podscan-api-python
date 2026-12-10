@@ -9,9 +9,15 @@ from podscan_api.models.common import Page, parse_items
 from podscan_api.exceptions import NotFoundError
 from podscan_api.models.audience import Demographics, EpisodeBrandSafety
 from podscan_api.models.episode import Episode
-from podscan_api.models.lookup import EnclosureLookup, FeedLookup
+from podscan_api.models.lookup import EnclosureLookup, FeedBatchResult, FeedLookup
 from podscan_api.models.people import EpisodeEntities
-from podscan_api.params import EpisodeSearchParams, RecentEpisodesParams, TranscriptOptions
+from podscan_api.params import (
+    EpisodeSearchParams,
+    FeedDateQuery,
+    FeedGuidQuery,
+    RecentEpisodesParams,
+    TranscriptOptions,
+)
 from podscan_api.resources._base import Resource, unwrap, unwrap_object
 from podscan_api.responses import ApiResponse
 from podscan_api.timeutil import format_datetime
@@ -21,6 +27,7 @@ MAX_BULK_IDS_WITH_WORD_TIMESTAMPS = 25
 MAX_GUID_BATCH = 50
 MAX_ENCLOSURE_BATCH = 50
 MAX_TOLERANCE_HOURS = 168
+MAX_FEED_BATCH = 50
 TRANSCRIPT_FORMATS = ("txt", "srt", "vtt")
 
 
@@ -138,8 +145,7 @@ class EpisodesResource(Resource):
         Can return several candidates: episodes released together are often seconds
         apart, so confirm with the title or GUID when it matters.
         """
-        if tolerance_hours is not None and not 0 <= tolerance_hours <= MAX_TOLERANCE_HOURS:
-            raise ValueError(f"tolerance_hours must be 0 to {MAX_TOLERANCE_HOURS}")
+        _check_tolerance(tolerance_hours)
         params = {
             "rss_feed": rss_feed,
             "posted_at": format_datetime(posted_at),
@@ -147,6 +153,34 @@ class EpisodesResource(Resource):
         }
         response = self._lookup("/episodes/search/by/feed-and-date", params)
         return FeedLookup.from_dict(as_dict(response.data if response else None))
+
+    def find_by_feed_and_guids(self, queries: list[FeedGuidQuery]) -> list[FeedBatchResult]:
+        """Batch form of find_by_feed_and_guid: up to 50 (feed, GUID) pairs in one
+        request. One result per query, in order; unmatched rows have no episodes."""
+        params: dict[str, Any] = {}
+        for index, query in enumerate(_checked_batch(queries)):
+            params[f"items[{index}][rss_feed]"] = query.rss_feed
+            params[f"items[{index}][guid]"] = query.guid
+        return self._batch("/episodes/search/by/feed-and-guid", params)
+
+    def find_by_feed_and_dates(
+        self, queries: list[FeedDateQuery], tolerance_hours: int | None = None
+    ) -> list[FeedBatchResult]:
+        """Batch form of find_by_feed_and_date: up to 50 (feed, posted_at) pairs.
+        tolerance_hours (max 168) applies to every row. Rows can match several
+        episodes, as with the single lookup."""
+        _check_tolerance(tolerance_hours)
+        params: dict[str, Any] = {"tolerance_hours": tolerance_hours}
+        for index, query in enumerate(_checked_batch(queries)):
+            params[f"items[{index}][rss_feed]"] = query.rss_feed
+            params[f"items[{index}][posted_at]"] = format_datetime(query.posted_at)
+        return self._batch("/episodes/search/by/feed-and-date", params)
+
+    def _batch(self, path: str, params: Mapping[str, Any]) -> list[FeedBatchResult]:
+        response = self._lookup(path, params)
+        if response is None:
+            return []
+        return parse_items(unwrap(response.data, "results"), FeedBatchResult.from_dict)
 
     def _lookup(self, path: str, params: Mapping[str, Any]) -> ApiResponse | None:
         """A lookup that finds nothing may answer 404; treat that as an empty result."""
@@ -161,3 +195,14 @@ class EpisodesResource(Resource):
             raise ValueError(f"file_format must be one of {TRANSCRIPT_FORMATS}")
         response = self._get(f"/episodes/{episode_id}/transcript/download", {"format": file_format})
         return response.data if isinstance(response.data, str) else ""
+
+
+def _check_tolerance(tolerance_hours: int | None) -> None:
+    if tolerance_hours is not None and not 0 <= tolerance_hours <= MAX_TOLERANCE_HOURS:
+        raise ValueError(f"tolerance_hours must be 0 to {MAX_TOLERANCE_HOURS}")
+
+
+def _checked_batch(queries: list[Any]) -> list[Any]:
+    if not 1 <= len(queries) <= MAX_FEED_BATCH:
+        raise ValueError(f"send 1 to {MAX_FEED_BATCH} queries per batch")
+    return queries

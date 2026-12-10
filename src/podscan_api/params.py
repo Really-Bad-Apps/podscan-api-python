@@ -349,3 +349,20 @@ class DiscoverParams:
 
     def to_params(self) -> dict[str, Any]:
         return {"indices[]": self.indices, "weights[]": self.weights, "limit": self.limit}
+
+
+@dataclass(frozen=True)
+class FeedGuidQuery:
+    """One row for EpisodesResource.find_by_feed_and_guids."""
+
+    rss_feed: str
+    guid: str
+
+
+@dataclass(frozen=True)
+class FeedDateQuery:
+    """One row for EpisodesResource.find_by_feed_and_dates. posted_at is a Unix
+    timestamp."""
+
+    rss_feed: str
+    posted_at: int

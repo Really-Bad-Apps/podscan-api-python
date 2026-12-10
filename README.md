@@ -39,6 +39,8 @@ Get an API key from your [Podscan dashboard](https://podscan.fm/user/api-tokens)
 from podscan_api import (
     DailyLimitError,
     EpisodeSearchParams,
+    FeedDateQuery,
+    FeedGuidQuery,
     PodcastEpisodesParams,
     PodcastSearchParams,
     PodscanClient,
@@ -81,6 +83,15 @@ with PodscanClient.from_env() as client:
     by_guid = client.episodes.find_by_feed_and_guid("https://.../feed.rss", "<guid>")
     # posted_at is a Unix timestamp; may return several candidates
     by_date = client.episodes.find_by_feed_and_date("https://.../feed.rss", 1571131286, 24)
+    # Batch forms: up to 50 rows per request, one result per row, in order
+    rows = client.episodes.find_by_feed_and_guids(
+        [FeedGuidQuery("https://.../feed.rss", "<guid>"), FeedGuidQuery("https://.../b.rss", "<guid>")]
+    )
+    for row in rows:
+        print(row.guid, [episode.episode_id for episode in row.lookup.episodes])
+    client.episodes.find_by_feed_and_dates(
+        [FeedDateQuery("https://.../feed.rss", 1571131286)], tolerance_hours=24
+    )
     client.podcasts.find_by_rss(["https://.../feed.rss"])
 ```
 
