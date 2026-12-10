@@ -73,6 +73,17 @@ with PodscanClient.from_env() as client:
     print(client.last_rate_limit.remaining)
 ```
 
+### Matching your own RSS data
+
+```python
+with PodscanClient.from_env() as client:
+    by_audio = client.episodes.find_by_enclosure_urls(["https://.../episode.mp3"])  # up to 50
+    by_guid = client.episodes.find_by_feed_and_guid("https://.../feed.rss", "<guid>")
+    # posted_at is a Unix timestamp; may return several candidates
+    by_date = client.episodes.find_by_feed_and_date("https://.../feed.rss", 1571131286, 24)
+    client.podcasts.find_by_rss(["https://.../feed.rss"])
+```
+
 ### Who is on a podcast
 
 ```python

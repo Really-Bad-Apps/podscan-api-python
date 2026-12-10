@@ -1,17 +1,25 @@
 """Episode endpoints."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
+from typing import Any
 
 from podscan_api.models._parse import as_dict, get_str_list
 from podscan_api.models.common import Page, parse_items
+from podscan_api.exceptions import NotFoundError
 from podscan_api.models.episode import Episode
+from podscan_api.models.lookup import EnclosureLookup, FeedLookup
 from podscan_api.models.people import EpisodeEntities
 from podscan_api.params import EpisodeSearchParams, RecentEpisodesParams, TranscriptOptions
 from podscan_api.resources._base import Resource, unwrap, unwrap_object
+from podscan_api.responses import ApiResponse
+from podscan_api.timeutil import format_datetime
 
 MAX_BULK_IDS = 250
 MAX_BULK_IDS_WITH_WORD_TIMESTAMPS = 25
 MAX_GUID_BATCH = 50
+MAX_ENCLOSURE_BATCH = 50
+MAX_TOLERANCE_HOURS = 168
 TRANSCRIPT_FORMATS = ("txt", "srt", "vtt")
 
 
@@ -82,6 +90,54 @@ class EpisodesResource(Resource):
         e.g. "guest"; the other groups then come back empty."""
         response = self._get(f"/episodes/{episode_id}/entities", {"role": role})
         return EpisodeEntities.from_dict(as_dict(response.data))
+
+    def find_by_enclosure_urls(
+        self, enclosure_urls: list[str], fuzzy_match: bool | None = None
+    ) -> EnclosureLookup:
+        """GET /episodes/search/by/enclosure-url for up to 50 audio (enclosure) URLs.
+
+        fuzzy_match (Podscan's default: on) ignores tracking prefixes and query noise.
+        Results carry episode_audio_url for matching back to the input.
+        """
+        if not enclosure_urls or len(enclosure_urls) > MAX_ENCLOSURE_BATCH:
+            raise ValueError(f"enclosure_urls must contain 1 to {MAX_ENCLOSURE_BATCH} URLs")
+        key = "enclosure_url" if len(enclosure_urls) == 1 else "enclosure_urls"
+        value: str | list[str] = enclosure_urls[0] if len(enclosure_urls) == 1 else enclosure_urls
+        params = {key: value, "fuzzy_match": fuzzy_match}
+        response = self._lookup("/episodes/search/by/enclosure-url", params)
+        return EnclosureLookup.from_dict(as_dict(response.data if response else None))
+
+    def find_by_feed_and_guid(self, rss_feed: str, guid: str) -> FeedLookup:
+        """GET /episodes/search/by/feed-and-guid: the episode with this RSS <guid> in this feed."""
+        params = {"rss_feed": rss_feed, "guid": guid}
+        response = self._lookup("/episodes/search/by/feed-and-guid", params)
+        return FeedLookup.from_dict(as_dict(response.data if response else None))
+
+    def find_by_feed_and_date(
+        self, rss_feed: str, posted_at: int, tolerance_hours: int | None = None
+    ) -> FeedLookup:
+        """GET /episodes/search/by/feed-and-date: episodes in this feed posted within
+        tolerance_hours (max 168) of posted_at (Unix timestamp).
+
+        Can return several candidates: episodes released together are often seconds
+        apart, so confirm with the title or GUID when it matters.
+        """
+        if tolerance_hours is not None and not 0 <= tolerance_hours <= MAX_TOLERANCE_HOURS:
+            raise ValueError(f"tolerance_hours must be 0 to {MAX_TOLERANCE_HOURS}")
+        params = {
+            "rss_feed": rss_feed,
+            "posted_at": format_datetime(posted_at),
+            "tolerance_hours": tolerance_hours,
+        }
+        response = self._lookup("/episodes/search/by/feed-and-date", params)
+        return FeedLookup.from_dict(as_dict(response.data if response else None))
+
+    def _lookup(self, path: str, params: Mapping[str, Any]) -> ApiResponse | None:
+        """A lookup that finds nothing may answer 404; treat that as an empty result."""
+        try:
+            return self._get(path, params)
+        except NotFoundError:
+            return None
 
     def download_transcript(self, episode_id: str, file_format: str = "txt") -> str:
         """GET /episodes/{episode}/transcript/download as txt, srt or vtt text."""

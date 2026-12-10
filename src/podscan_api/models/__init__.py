@@ -25,6 +25,7 @@ from podscan_api.models.episode import (
     EpisodeTopic,
     SponsorSegment,
 )
+from podscan_api.models.lookup import EnclosureLookup, FeedLookup
 from podscan_api.models.overlap import (
     AudienceOverlap,
     OverlapResult,
@@ -72,6 +73,7 @@ __all__ = [
     "CompanyEpisodeMention",
     "CompanyMention",
     "Country",
+    "EnclosureLookup",
     "Entity",
     "EntityAppearance",
     "EntityAppearanceCounts",
@@ -82,6 +84,7 @@ __all__ = [
     "EpisodePerson",
     "EpisodeSponsor",
     "EpisodeTopic",
+    "FeedLookup",
     "IabCategory",
     "LatestGuests",
     "LatestSponsors",
