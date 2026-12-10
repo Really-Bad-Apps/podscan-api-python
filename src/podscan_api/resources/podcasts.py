@@ -1,8 +1,11 @@
 """Podcast endpoints."""
 
+from typing import Any
+
 from podscan_api.exceptions import NotFoundError
 from podscan_api.models.common import Page, parse_items
 from podscan_api.models.episode import Episode
+from podscan_api.models.people import LatestGuests, LatestSponsors, PodcastAnalysis
 from podscan_api.models.podcast import Podcast
 from podscan_api.params import PodcastEpisodesParams, PodcastSearchParams, TranscriptOptions
 from podscan_api.resources._base import Resource, unwrap, unwrap_object
@@ -39,6 +42,35 @@ class PodcastsResource(Resource):
         response = self._get(f"/podcasts/{podcast_id}/latest/episode", query)
         data = unwrap_object(response.data, "episode")
         return Episode.from_dict(data) if data else None
+
+    def analysis(self, podcast_id: str) -> PodcastAnalysis:
+        """GET /podcasts/{podcast}/analysis: guests, hosts and sponsors across recent
+        episodes (with episode counts), plus a summary of the latest episode."""
+        response = self._get(f"/podcasts/{podcast_id}/analysis")
+        return PodcastAnalysis.from_dict(unwrap_object(response.data, "analysis") or {})
+
+    def latest_guests(self, podcast_id: str) -> LatestGuests | None:
+        """GET /podcasts/{podcast}/latest/guest: guests of the newest episode that had any.
+        None when the podcast has no episode with guests."""
+        data = self._optional(f"/podcasts/{podcast_id}/latest/guest")
+        return LatestGuests.from_dict(data) if data else None
+
+    def latest_sponsors(self, podcast_id: str) -> LatestSponsors | None:
+        """GET /podcasts/{podcast}/latest/sponsor: sponsors of the newest sponsored episode.
+        None when the podcast has no sponsored episode."""
+        data = self._optional(f"/podcasts/{podcast_id}/latest/sponsor")
+        return LatestSponsors.from_dict(data) if data else None
+
+    def _optional(self, path: str) -> dict[str, Any] | None:
+        """A flat object, or None on 404 or when the payload names no episode."""
+        try:
+            response = self._get(path)
+        except NotFoundError:
+            return None
+        data = response.data
+        if isinstance(data, dict) and data.get("episode_id"):
+            return data
+        return None
 
     def find_by_itunes_id(self, itunes_id: str) -> Podcast | None:
         """GET /podcasts/search/by/itunesid; None when not found."""

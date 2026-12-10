@@ -73,6 +73,21 @@ with PodscanClient.from_env() as client:
     print(client.last_rate_limit.remaining)
 ```
 
+### Who is on a podcast
+
+```python
+with PodscanClient.from_env() as client:
+    analysis = client.podcasts.analysis("pd_...")   # guests, hosts, sponsors + episode counts
+    for guest in analysis.guests:
+        print(guest.name, guest.company, guest.episode_count)
+
+    client.podcasts.latest_guests("pd_...")          # None if no episode had guests
+    client.podcasts.latest_sponsors("pd_...")        # None if no episode was sponsored
+
+    people = client.episodes.entities("ep_...")      # hosts / guests / sponsors with en_ IDs
+    client.entities.appearances(people.guests[0].entity_id)
+```
+
 ### Discovery, charts and your team
 
 ```python

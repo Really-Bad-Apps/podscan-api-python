@@ -28,6 +28,7 @@ class EpisodePerson:
     name: str | None
     company: str | None = None
     occupation: str | None = None
+    industry: str | None = None
     speaker_label: str | None = None
     raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
 
@@ -37,6 +38,7 @@ class EpisodePerson:
             name=get_str(data, f"{prefix}_name"),
             company=get_str(data, f"{prefix}_company"),
             occupation=get_str(data, f"{prefix}_occupation"),
+            industry=get_str(data, f"{prefix}_industry"),
             speaker_label=get_str(data, "speaker_label"),
             raw=data,
         )

@@ -1,0 +1,59 @@
+{
+  "podcast_id": "pd_ely658mwxqojq7ng",
+  "podcast_name": "AI Explained",
+  "episodes_analyzed": 100,
+  "guests": [
+    {
+      "name": "Sam Altman",
+      "company": "OpenAI",
+      "industry": "Technology",
+      "occupation": "CEO",
+      "episode_count": 6
+    },
+    {
+      "name": "Dario Amodei",
+      "company": "Anthropic",
+      "industry": "Artificial Intelligence",
+      "occupation": "CEO",
+      "episode_count": 5
+    }
+  ],
+  "sponsors": [
+    {
+      "name": "Weights and Biases",
+      "product_mentioned": "Weave and AI Academy",
+      "url": "https://www.wandb.com",
+      "episode_count": 9
+    },
+    {
+      "name": "80,000 Hours",
+      "product_mentioned": "Career book and newsletter",
+      "url": "https://80000hours.org/aiexplained",
+      "episode_count": 9
+    }
+  ],
+  "hosts": [
+    {
+      "name": "AI Explained Host",
+      "company": "AI Explained",
+      "episode_count": 35
+    },
+    {
+      "name": "AI Explained",
+      "company": "AI Explained",
+      "episode_count": 19
+    }
+  ],
+  "catchup_summary": {
+    "episode_id": "ep_eb98jy49pz2ljmga",
+    "episode_title": "Llama 405b: Full 92 page Analysis, and Uncontaminated SIMPLE Benchmark Results",
+    "posted_at": "2026-11-29 02:30:00",
+    "summary_paragraph": "The episode examines Meta’s 92-page Llama 3.1 paper, including its training data, compute scale, scaling laws, synthetic data, and reasoning and coding methods. The host compares Llama 3.1 405B with leading models using conventional benchmarks and the private SimpleBench, emphasizing benchmark conta",
+    "summary_single_sentence": "The AI Explained host reviews Meta’s Llama 3.1 405B paper and benchmarks, discussing training methods, performance, safety, and the limits of current language models.",
+    "summary_keywords": [
+      "Llama 3.1 405B",
+      "SimpleBench reasoning benchmark",
+      "language model benchmark comparisons"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "episode_id": "ep_dmnpjzw4yp7vj8oe",
+  "entities": {
+    "hosts": [
+      {
+        "id": "en_o7bez6b2325d4v5l",
+        "name": "Philip",
+        "type": "person",
+        "metadata": {
+          "company": "AI Explained",
+          "social_links": [],
+          "speaker_label": "SPEAKER_00"
+        }
+      }
+    ],
+    "guests": [
+      {
+        "id": "en_yep6jgjwnmxdr498",
+        "name": "Sam Altman",
+        "type": "person",
+        "metadata": {
+          "company": "OpenAI",
+          "industry": "Artificial Intelligence",
+          "occupation": "CEO",
+          "social_links": [],
+          "speaker_label": "SPEAKER_02"
+        }
+      },
+      {
+        "id": "en_67qazx5narrdnb2m",
+        "name": "Greg Brockman",
+        "type": "person",
+        "metadata": {
+          "company": "OpenAI",
+          "industry": "Artificial Intelligence",
+          "occupation": "President",
+          "social_links": [],
+          "speaker_label": "SPEAKER_03"
+        }
+      }
+    ],
+    "sponsors": [
+      {
+        "id": "en_kqa5gqwpk9vg6vr3",
+        "name": "80,000 Hours",
+        "type": "organization",
+        "metadata": {
+          "url": "https://80000hours.org/aiexplained",
+          "urls": [
+            "https://80,000hours.org/deep",
+            "https://80k.link/AIP"
+          ],
+          "is_commercial": true,
+          "speaker_label": null,
+          "organisation_kind": "nonprofit",
+          "product_mentioned": "Podcast and career resources"
+        }
+      }
+    ],
+    "producers": [],
+    "mentions": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "episode_id": "ep_6anlxevdzv5drbvw",
+  "episode_title": "AI Won't Be AGI, Until It Can At Least Do This (plus 6 key ways LLMs are being upgraded)",
+  "posted_at": "2026-11-28 23:14:00",
+  "guests": [
+    {
+      "guest_name": "François Chollet",
+      "guest_company": null,
+      "guest_social_media_links": null,
+      "guest_industry": "Artificial Intelligence",
+      "guest_occupation": "Researcher and creator of the ARC challenge",
+      "speaker_label": "SPEAKER_03"
+    },
+    {
+      "guest_name": "Jason Ma",
+      "guest_company": null,
+      "guest_social_media_links": null,
+      "guest_industry": "Artificial Intelligence",
+      "guest_occupation": "Lead author of the Dr. Eureka paper",
+      "speaker_label": "SPEAKER_04"
+    }
+  ]
+}

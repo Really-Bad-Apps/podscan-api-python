@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from podscan_api.models._parse import as_dict, get_str_list
 from podscan_api.models.common import Page, parse_items
 from podscan_api.models.episode import Episode
+from podscan_api.models.people import EpisodeEntities
 from podscan_api.params import EpisodeSearchParams, RecentEpisodesParams, TranscriptOptions
 from podscan_api.resources._base import Resource, unwrap, unwrap_object
 
@@ -74,6 +75,13 @@ class EpisodesResource(Resource):
         query["guids"] = guids
         response = self._get("/episodes/search/by/guid", query)
         return parse_items(unwrap(response.data, "episodes"), Episode.from_dict)
+
+    def entities(self, episode_id: str, role: str | None = None) -> EpisodeEntities:
+        """GET /episodes/{episode}/entities: linked hosts, guests, sponsors, producers
+        and mentions (en_ IDs, usable with client.entities). role narrows to one group,
+        e.g. "guest"; the other groups then come back empty."""
+        response = self._get(f"/episodes/{episode_id}/entities", {"role": role})
+        return EpisodeEntities.from_dict(as_dict(response.data))
 
     def download_transcript(self, episode_id: str, file_format: str = "txt") -> str:
         """GET /episodes/{episode}/transcript/download as txt, srt or vtt text."""
