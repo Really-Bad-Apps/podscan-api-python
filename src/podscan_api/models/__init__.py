@@ -56,6 +56,12 @@ from podscan_api.models.episode import (
     EpisodeTopic,
     SponsorSegment,
 )
+from podscan_api.models.exports import (
+    EpisodeExport,
+    EpisodeExports,
+    ExportDelivery,
+    ExportFormat,
+)
 from podscan_api.models.lookup import EnclosureLookup, FeedLookup
 from podscan_api.models.overlap import (
     AudienceOverlap,
@@ -130,10 +136,14 @@ __all__ = [
     "EpisodeBrandSafety",
     "EpisodeEntities",
     "EpisodeEntity",
+    "EpisodeExport",
+    "EpisodeExports",
     "EpisodeMetadata",
     "EpisodePerson",
     "EpisodeSponsor",
     "EpisodeTopic",
+    "ExportDelivery",
+    "ExportFormat",
     "FeedLookup",
     "HeadlineReasons",
     "IabCategory",

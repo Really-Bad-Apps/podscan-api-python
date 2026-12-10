@@ -172,6 +172,23 @@ with PodscanClient.from_env() as client:
         ...
 ```
 
+### Bulk exports
+
+Listings only: the client does not download the multi-GB files. Each export's
+`download_url` is a presigned link that expires after about two hours, so list
+again rather than storing it.
+
+```python
+with PodscanClient.from_env() as client:
+    listing = client.exports.episodes()          # newest first, plan lookback window
+    latest = listing.exports[0]
+    print(latest.episode_count, latest.file_size, latest.download_url)
+    for export_format in latest.ready_formats():  # e.g. jsonl, jsonl.gz
+        print(export_format.name, export_format.size_bytes)
+
+    page = client.exports.deliveries()           # cursor-paged, like identity_changes
+```
+
 ### Discovery, charts and your team
 
 ```python

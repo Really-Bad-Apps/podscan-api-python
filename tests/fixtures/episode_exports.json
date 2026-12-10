@@ -1,0 +1,130 @@
+{
+  "data": [
+    {
+      "export_file_path": "exports/episodes/episodes_2026-12-09_7e7c72fe493c_artifact-4122_attempt-1_4f2651645fe0.json",
+      "export_date": "2026-12-09",
+      "created_at": "2026-12-10T02:10:25+00:00",
+      "episode_count": 159062,
+      "file_size": 7294968367,
+      "file_size_formatted": "6.79 GB",
+      "expected_episode_count": 159063,
+      "skipped_episode_count": 1,
+      "managed_publication": {
+        "artifact_id": 4122,
+        "attempt": 1,
+        "export_id": "export_2026-12-09_6b19f4317a67f"
+      },
+      "metadata_file": "exports/episodes/episodes_2026-12-09_7e7c72fe493c_artifact-4122_attempt-1_4f2651645fe0-metadata.json",
+      "download_url": "https://exports.example.com/episodes.json?signature=redacted",
+      "formats": {
+        "jsonl": {
+          "status": "ready",
+          "artifact_id": "01M9EVENJ57216D30DZZ27Z35Y",
+          "size_bytes": 6889842766,
+          "variant": "default"
+        },
+        "csv": {
+          "status": "none",
+          "requestable": true,
+          "variant": "default"
+        },
+        "json.gz": {
+          "status": "none",
+          "requestable": true,
+          "variant": "default"
+        },
+        "jsonl.gz": {
+          "status": "ready",
+          "artifact_id": "01M9EVENKNKXYG8FKDBJH074VZ",
+          "size_bytes": 2185025382,
+          "variant": "default"
+        },
+        "csv.gz": {
+          "status": "none",
+          "requestable": true,
+          "variant": "default"
+        },
+        "parquet": {
+          "status": "none",
+          "requestable": true,
+          "variant": "default"
+        },
+        "parquet:entity_appearances": {
+          "status": "none",
+          "requestable": true,
+          "variant": "entity_appearances"
+        },
+        "parquet:topics": {
+          "status": "none",
+          "requestable": true,
+          "variant": "topics"
+        }
+      }
+    },
+    {
+      "export_file_path": "exports/episodes/episodes_2026-12-08_22236c9c9c63_artifact-4098_attempt-1_feeaf4ab7222.json",
+      "export_date": "2026-12-08",
+      "created_at": "2026-12-09T01:54:09+00:00",
+      "episode_count": 152653,
+      "file_size": 7557187806,
+      "file_size_formatted": "7.04 GB",
+      "expected_episode_count": 152653,
+      "skipped_episode_count": 0,
+      "managed_publication": {
+        "artifact_id": 4098,
+        "attempt": 1,
+        "export_id": "export_2026-12-08_6b18a27423a55"
+      },
+      "metadata_file": "exports/episodes/episodes_2026-12-08_22236c9c9c63_artifact-4098_attempt-1_feeaf4ab7222-metadata.json",
+      "download_url": "https://exports.example.com/episodes.json?signature=redacted",
+      "formats": {
+        "jsonl": {
+          "status": "ready",
+          "artifact_id": "01M9DXTAR3FWMKSM6E43P0XAX1",
+          "size_bytes": 7164111308,
+          "variant": "default"
+        },
+        "csv": {
+          "status": "none",
+          "requestable": true,
+          "variant": "default"
+        },
+        "json.gz": {
+          "status": "none",
+          "requestable": true,
+          "variant": "default"
+        },
+        "jsonl.gz": {
+          "status": "ready",
+          "artifact_id": "01M9DXTARQKPAM64SFX5Z5P8EY",
+          "size_bytes": 2293370410,
+          "variant": "default"
+        },
+        "csv.gz": {
+          "status": "none",
+          "requestable": true,
+          "variant": "default"
+        },
+        "parquet": {
+          "status": "none",
+          "requestable": true,
+          "variant": "default"
+        },
+        "parquet:entity_appearances": {
+          "status": "none",
+          "requestable": true,
+          "variant": "entity_appearances"
+        },
+        "parquet:topics": {
+          "status": "none",
+          "requestable": true,
+          "variant": "topics"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "lookback_days": 30,
+    "count": 30
+  }
+}
