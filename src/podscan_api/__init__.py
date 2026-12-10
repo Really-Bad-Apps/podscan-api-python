@@ -34,6 +34,7 @@ from podscan_api.params import (
     RankingsParams,
     RecentEpisodesParams,
     SearchParams,
+    SponsorPodcastsParams,
     TranscriptOptions,
 )
 from podscan_api.resources import BulkEpisodesResult
@@ -75,5 +76,6 @@ __all__ = [
     "SearchParams",
     "ServerError",
     "ServiceUnavailableError",
+    "SponsorPodcastsParams",
     "TranscriptOptions",
 ]

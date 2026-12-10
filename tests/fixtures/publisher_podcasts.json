@@ -1,0 +1,34 @@
+{
+  "publisher": {
+    "publisher_id": "pb_d7xne6g38d5zjybp",
+    "publisher_name": "NPR"
+  },
+  "podcasts": [
+    {
+      "podcast_id": "pd_3ymxjxnnlqw9b8v6",
+      "podcast_name": "[FEED UPDATE PERMANENTLY DISABLED] 5 News",
+      "podcast_url": "https://www.youtube.com/channel/UCsAKRVq2n1vcHBzNu1ZikgA",
+      "podcast_image_url": "https://podtube.me/podtube_me_feed_update_disabled.png",
+      "audience_size": 100,
+      "episode_count": 601,
+      "created_at": "2024-04-05T01:05:42+00:00",
+      "updated_at": "2026-02-24T01:53:59+00:00"
+    },
+    {
+      "podcast_id": "pd_ym7vj4kkqxv543wp",
+      "podcast_name": "[FEED UPDATE PERMANENTLY DISABLED] Fox News",
+      "podcast_url": "https://www.youtube.com/channel/UCXIJgqnII2ZOINSWNOGFThA",
+      "podcast_image_url": "https://podtube.me/podtube_me_feed_update_disabled.png",
+      "audience_size": 100,
+      "episode_count": 2990,
+      "created_at": "2024-04-04T21:36:34+00:00",
+      "updated_at": "2026-12-06T07:21:17+00:00"
+    }
+  ],
+  "pagination": {
+    "total": 152,
+    "per_page": 5,
+    "current_page": 1,
+    "last_page": 31
+  }
+}

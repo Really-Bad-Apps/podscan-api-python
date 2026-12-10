@@ -1,6 +1,6 @@
 """Podcast models."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from podscan_api.models._parse import (
@@ -70,6 +70,16 @@ class PodcastReach:
             feed_email=get_str(values, "feed_email"),
             feed_email_type=get_str(values, "feed_email_type"),
         )
+
+
+def _reach(data: dict[str, Any]) -> PodcastReach:
+    """The reach block; some listings (publisher podcasts) put audience_size at the top level."""
+    reach = PodcastReach.from_dict(data.get("reach"))
+    if reach.audience_size is None:
+        top_level = get_int(data, "audience_size")
+        if top_level is not None:
+            return replace(reach, audience_size=top_level)
+    return reach
 
 
 @dataclass(frozen=True)
@@ -169,7 +179,7 @@ class Podcast:
             diarization_enabled=get_bool(data, "diarization_enabled"),
             categories=parse_items(data.get("podcast_categories"), Category.from_dict),
             iab_categories=parse_items(data.get("podcast_iab_categories"), IabCategory.from_dict),
-            reach=PodcastReach.from_dict(data.get("reach")),
+            reach=_reach(data),
             summary=get_str(data, "podcast_summary"),
             last_posted_at=get_timestamp(data, "last_posted_at"),
             last_scanned_at=get_timestamp(data, "last_scanned_at"),

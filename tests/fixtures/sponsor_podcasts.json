@@ -1,0 +1,40 @@
+{
+  "podcasts": [
+    {
+      "podcast_id": 3697,
+      "api_id": "pd_ka86x53k3vjwgdvq",
+      "name": "The Charlie Kirk Show",
+      "website": "https://charliekirk.com/",
+      "image_url": "https://www.omnycontent.com/d/playlist/5e27a451-e6e6-4c51-aa03-a7370003783c/c865b590-c84f-4f7e-a43e-ac64014b61d9/8978e846-cacd-4d65-b085-ac64014cd49f/image.jpg?t=1756848142&size=Large",
+      "publisher": "Charlie Kirk",
+      "episode_count": 12,
+      "prs_score": 100,
+      "first_sponsored": "2025-05-12 20:59:30",
+      "last_sponsored": "2025-10-27 09:00:00",
+      "is_active": false
+    },
+    {
+      "podcast_id": 72105,
+      "api_id": "pd_ndbka5244gxj2gez",
+      "name": "Club Shay Shay",
+      "website": "https://www.iheart.com/podcast/269-club-shay-shay-71618741/",
+      "image_url": "https://www.omnycontent.com/d/programs/e73c998e-6e60-432f-8610-ae210140c5b1/817afed1-6d6f-4567-815b-b06c00f6ca9b/image.jpg?t=1756840492&size=Large",
+      "publisher": "Shay Shay Media & Playmaker",
+      "episode_count": 26,
+      "prs_score": 100,
+      "first_sponsored": "2026-05-14 06:31:28",
+      "last_sponsored": "2026-06-19 05:33:13",
+      "is_active": false
+    }
+  ],
+  "sponsor_id": "en_mjr6x5geeagly29w",
+  "window": null,
+  "sort": "prs_score",
+  "pagination": {
+    "current_page": 1,
+    "per_page": 5,
+    "total": 12383,
+    "total_pages": 2477,
+    "has_more": true
+  }
+}

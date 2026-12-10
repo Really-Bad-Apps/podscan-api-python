@@ -1,0 +1,28 @@
+{
+  "company_id": "co_nb6vkr7xo7w285gx",
+  "from": "2026-09-11",
+  "to": "2026-12-10",
+  "timeseries": [
+    {
+      "date": "2026-09-11",
+      "mention_count": 37,
+      "ad_mention_count": 0,
+      "editorial_mention_count": 37,
+      "episode_count": 15
+    },
+    {
+      "date": "2026-09-12",
+      "mention_count": 12,
+      "ad_mention_count": 0,
+      "editorial_mention_count": 12,
+      "episode_count": 6
+    },
+    {
+      "date": "2026-09-13",
+      "mention_count": 24,
+      "ad_mention_count": 0,
+      "editorial_mention_count": 24,
+      "episode_count": 7
+    }
+  ]
+}

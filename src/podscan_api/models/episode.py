@@ -141,6 +141,7 @@ class CompanyMention:
     name: str | None = None
     ticker: str | None = None
     exchange: str | None = None
+    mention_id: str | None = None
     mention_count: int | None = None
     salience: int | None = None
     sentiment: str | None = None
@@ -155,6 +156,7 @@ class CompanyMention:
             name=get_str(data, "name"),
             ticker=get_str(data, "ticker"),
             exchange=get_str(data, "exchange"),
+            mention_id=get_str(data, "mention_id"),
             mention_count=get_int(data, "mention_count"),
             salience=get_int(data, "salience"),
             sentiment=get_str(data, "sentiment"),

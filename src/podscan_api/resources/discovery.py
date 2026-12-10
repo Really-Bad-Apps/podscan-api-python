@@ -4,14 +4,27 @@ from podscan_api.models.common import Page, parse_items
 from podscan_api.models.discovery import (
     Company,
     CompanyEpisodeMention,
+    CompanyTimeseries,
     Entity,
     EntityAppearance,
     Publisher,
     Sponsor,
+    SponsoredPodcast,
+    SponsorTrend,
     Topic,
+    TopicRef,
+    parse_related_topics,
 )
 from podscan_api.models.episode import Episode
-from podscan_api.params import EntitySearchParams, PageParams, SearchParams, TranscriptOptions
+from podscan_api.models.podcast import Podcast
+from podscan_api.models._parse import as_dict
+from podscan_api.params import (
+    EntitySearchParams,
+    PageParams,
+    SearchParams,
+    SponsorPodcastsParams,
+    TranscriptOptions,
+)
 from podscan_api.resources._base import Resource, unwrap, unwrap_object
 
 
@@ -43,6 +56,11 @@ class TopicsResource(Resource):
         response = self._get(f"/topics/{topic_id}/episodes", query)
         return self._page(response, "episodes", Episode.from_dict)
 
+    def related(self, topic_id: str, limit: int | None = None) -> list[TopicRef]:
+        """GET /topics/{topic}/related: topics that co-occur with this one."""
+        response = self._get(f"/topics/{topic_id}/related", {"limit": limit})
+        return parse_related_topics(unwrap(response.data, "topics"))
+
 
 class EntitiesResource(Resource):
     def search(self, params: EntitySearchParams) -> Page[Entity]:
@@ -63,6 +81,11 @@ class EntitiesResource(Resource):
         response = self._get(f"/entities/{entity_id}/appearances", query)
         return self._page(response, "appearances", EntityAppearance.from_dict)
 
+    def similar(self, entity_id: str, limit: int | None = None) -> list[Entity]:
+        """GET /entities/{entity}/similar. Often empty for entities with few links."""
+        response = self._get(f"/entities/{entity_id}/similar", {"limit": limit})
+        return parse_items(unwrap(response.data, "similar_entities"), Entity.from_dict)
+
 
 class SponsorsResource(Resource):
     def top(self, sort: str = "reach", limit: int | None = None) -> list[Sponsor]:
@@ -75,6 +98,20 @@ class SponsorsResource(Resource):
         numeric entity ID; Podscan rejects that with HTTP 406."""
         response = self._get(f"/sponsors/{sponsor_id}")
         return Sponsor.from_dict(unwrap_object(response.data, "sponsor") or {})
+
+    def podcasts(
+        self, sponsor_id: str, params: SponsorPodcastsParams | None = None
+    ) -> Page[SponsoredPodcast]:
+        """GET /sponsors/{sponsor}/podcasts: podcasts the sponsor has advertised on."""
+        query = (params or SponsorPodcastsParams()).to_params()
+        response = self._get(f"/sponsors/{sponsor_id}/podcasts", query)
+        return self._page(response, "podcasts", SponsoredPodcast.from_dict)
+
+    def trend(self, sponsor_id: str, period: str | None = None) -> SponsorTrend:
+        """GET /sponsors/{sponsor}/trend: sponsored episodes and podcasts per day
+        (period defaults to 30d on Podscan's side)."""
+        response = self._get(f"/sponsors/{sponsor_id}/trend", {"period": period})
+        return SponsorTrend.from_dict(as_dict(response.data))
 
 
 class CompaniesResource(Resource):
@@ -91,10 +128,16 @@ class CompaniesResource(Resource):
     def episodes(
         self, company_id: str, paging: PageParams | None = None
     ) -> Page[CompanyEpisodeMention]:
-        """GET /companies/{company}/episodes: episodes that mention the company."""
+        """GET /companies/{company}/episodes: one row per mention, with a short episode
+        block (episode_id, title, posted_at, podcast)."""
         query = (paging or PageParams()).to_params()
         response = self._get(f"/companies/{company_id}/episodes", query)
-        return self._page(response, "episodes", CompanyEpisodeMention.from_dict)
+        return self._page(response, "mentions", CompanyEpisodeMention.from_dict)
+
+    def mentions_timeseries(self, company_id: str) -> CompanyTimeseries:
+        """GET /companies/{company}/mentions/timeseries: daily mention counts (90 days)."""
+        response = self._get(f"/companies/{company_id}/mentions/timeseries")
+        return CompanyTimeseries.from_dict(as_dict(response.data))
 
 
 class PublishersResource(Resource):
@@ -107,3 +150,10 @@ class PublishersResource(Resource):
         """GET /publishers/{publisher}."""
         response = self._get(f"/publishers/{publisher_id}")
         return Publisher.from_dict(unwrap_object(response.data, "publisher") or {})
+
+    def podcasts(self, publisher_id: str, paging: PageParams | None = None) -> Page[Podcast]:
+        """GET /publishers/{publisher}/podcasts: summary podcast records
+        (name, URLs, audience_size, episode_count)."""
+        query = (paging or PageParams()).to_params()
+        response = self._get(f"/publishers/{publisher_id}/podcasts", query)
+        return self._page(response, "podcasts", Podcast.from_dict)

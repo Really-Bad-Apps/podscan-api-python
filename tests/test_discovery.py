@@ -105,23 +105,16 @@ def test_trending_companies(make_client) -> None:
 
 
 def test_company_episodes(make_client) -> None:
-    body = {
-        "episodes": [
-            {
-                "mention_id": "cm_1",
-                "company_id": "co_1",
-                "name": "Example Corp",
-                "mention_count": 3,
-                "episode": {"episode_id": "ep_1", "episode_title": "An episode"},
-            }
-        ],
-        "pagination": {"total": 1, "per_page": 25, "current_page": 1, "last_page": 1},
-    }
-    client, _ = make_client([ok(body)])
-    row = client.companies.episodes("co_1").items[0]
-    assert row.mention.mention_count == 3
-    assert row.episode_id == "ep_1"
-    assert row.episode is not None and row.episode.title == "An episode"
+    client, _ = make_client([ok(fixture("company_episodes"))])
+    page = client.companies.episodes("co_nb6vkr7xo7w285gx", PageParams(per_page=2))
+    row = page.items[0]
+    assert row.mention.mention_id == "cm_5rq8wm58m8zban2l"
+    assert row.mention.mention_count == 13
+    assert row.mention.sentiment == "negative"
+    assert row.episode_id == "ep_ob23xbqygezkxn6l"
+    assert row.episode is not None
+    assert row.episode.podcast is not None
+    assert row.episode.podcast.podcast_id == "pd_z3od9wwr6le9vxa8"
 
 
 def test_publisher_search(make_client) -> None:

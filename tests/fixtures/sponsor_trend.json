@@ -1,0 +1,24 @@
+{
+  "trend": {
+    "period": "30d",
+    "data": [
+      {
+        "label": "Nov 10",
+        "episode_count": 85,
+        "podcast_count": 54
+      },
+      {
+        "label": "Nov 11",
+        "episode_count": 489,
+        "podcast_count": 311
+      },
+      {
+        "label": "Nov 12",
+        "episode_count": 555,
+        "podcast_count": 376
+      }
+    ]
+  },
+  "sponsor_id": "en_mjr6x5geeagly29w",
+  "period": "30d"
+}

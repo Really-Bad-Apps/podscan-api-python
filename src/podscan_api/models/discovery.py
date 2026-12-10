@@ -370,3 +370,125 @@ class ChartShow:
             best_category_rank=get_int(best, "rank"),
             raw=data,
         )
+
+
+@dataclass(frozen=True)
+class SponsoredPodcast:
+    """A podcast a sponsor has advertised on (GET /sponsors/{sponsor}/podcasts).
+
+    podcast_id is the pd_ id (sent as "api_id" next to a numeric "podcast_id").
+    episode_count is the number of sponsored episodes; prs_score is the Reach Score.
+    """
+
+    podcast_id: str
+    name: str | None = None
+    publisher: str | None = None
+    website: str | None = None
+    image_url: str | None = None
+    episode_count: int | None = None
+    prs_score: int | None = None
+    first_sponsored: int | None = None
+    last_sponsored: int | None = None
+    is_active: bool | None = None
+    raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "SponsoredPodcast":
+        podcast_id = get_str(data, "api_id")
+        if podcast_id is None:
+            fallback = get_str(data, "podcast_id") or ""
+            podcast_id = fallback if fallback.startswith("pd_") else ""
+        return cls(
+            podcast_id=podcast_id,
+            name=get_str(data, "name"),
+            publisher=get_str(data, "publisher"),
+            website=get_str(data, "website"),
+            image_url=get_str(data, "image_url"),
+            episode_count=get_int(data, "episode_count"),
+            prs_score=get_int(data, "prs_score"),
+            first_sponsored=get_timestamp(data, "first_sponsored"),
+            last_sponsored=get_timestamp(data, "last_sponsored"),
+            is_active=get_bool(data, "is_active"),
+            raw=data,
+        )
+
+
+@dataclass(frozen=True)
+class SponsorTrendPoint:
+    """One bucket of a sponsor trend. label is Podscan's display label (e.g. "Nov 10")."""
+
+    label: str | None
+    episode_count: int | None = None
+    podcast_count: int | None = None
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "SponsorTrendPoint":
+        return cls(
+            label=get_str(data, "label"),
+            episode_count=get_int(data, "episode_count"),
+            podcast_count=get_int(data, "podcast_count"),
+        )
+
+
+@dataclass(frozen=True)
+class SponsorTrend:
+    """GET /sponsors/{sponsor}/trend: sponsored episodes and podcasts per bucket."""
+
+    sponsor_id: str
+    period: str | None = None
+    points: list[SponsorTrendPoint] = field(default_factory=list)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "SponsorTrend":
+        trend = as_dict(data.get("trend"))
+        return cls(
+            sponsor_id=get_str(data, "sponsor_id") or "",
+            period=get_str(data, "period") or get_str(trend, "period"),
+            points=parse_items(trend.get("data"), SponsorTrendPoint.from_dict),
+        )
+
+
+@dataclass(frozen=True)
+class MentionPoint:
+    """One day of company mentions. date is the day's start (UTC) as a Unix timestamp."""
+
+    date: int | None
+    mention_count: int | None = None
+    ad_mention_count: int | None = None
+    editorial_mention_count: int | None = None
+    episode_count: int | None = None
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "MentionPoint":
+        return cls(
+            date=get_timestamp(data, "date"),
+            mention_count=get_int(data, "mention_count"),
+            ad_mention_count=get_int(data, "ad_mention_count"),
+            editorial_mention_count=get_int(data, "editorial_mention_count"),
+            episode_count=get_int(data, "episode_count"),
+        )
+
+
+@dataclass(frozen=True)
+class CompanyTimeseries:
+    """GET /companies/{company}/mentions/timeseries: daily mentions (90 days by default)."""
+
+    company_id: str
+    start: int | None = None
+    end: int | None = None
+    points: list[MentionPoint] = field(default_factory=list)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "CompanyTimeseries":
+        return cls(
+            company_id=get_str(data, "company_id") or "",
+            start=get_timestamp(data, "from"),
+            end=get_timestamp(data, "to"),
+            points=parse_items(data.get("timeseries"), MentionPoint.from_dict),
+        )
+
+
+def parse_related_topics(data: Any) -> list[TopicRef]:
+    """Related topics arrive as an object keyed by internal numeric IDs, or as a list."""
+    values = list(data.values()) if isinstance(data, dict) else as_list(data)
+    return parse_items(values, TopicRef.from_dict)

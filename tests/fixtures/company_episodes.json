@@ -1,0 +1,67 @@
+{
+  "company_id": "co_nb6vkr7xo7w285gx",
+  "mentions": [
+    {
+      "mention_id": "cm_5rq8wm58m8zban2l",
+      "company_id": "co_nb6vkr7xo7w285gx",
+      "name": "NVIDIA CORP",
+      "ticker": "NVDA",
+      "exchange": "NASDAQ",
+      "mention_count": 13,
+      "ad_mention_count": 0,
+      "editorial_mention_count": 13,
+      "salience": 75,
+      "sentiment": "negative",
+      "sentiment_score": -35,
+      "confidence": 100,
+      "is_within_ad_read": false,
+      "is_speaker_affiliated": false,
+      "context_summary": "Coverage focuses on CEO Jensen Huang’s pay and reinstatement, possible export-control penalties, and alleged use of its chips in smuggling to China.",
+      "mentioned_as": "NVIDIA",
+      "episode": {
+        "episode_id": "ep_ob23xbqygezkxn6l",
+        "episode_title": "Met Office: 2027 virtually certain to be hottest year on record ｜ 2026-12-10 Daily News Summary",
+        "posted_at": "2026-12-10T19:00:00+00:00",
+        "podcast": {
+          "podcast_id": "pd_z3od9wwr6le9vxa8",
+          "podcast_name": "Daily News Summary"
+        }
+      }
+    },
+    {
+      "mention_id": "cm_5orl6ak5a52w2984",
+      "company_id": "co_nb6vkr7xo7w285gx",
+      "name": "NVIDIA CORP",
+      "ticker": "NVDA",
+      "exchange": "NASDAQ",
+      "mention_count": 1,
+      "ad_mention_count": 0,
+      "editorial_mention_count": 1,
+      "salience": 35,
+      "sentiment": "neutral",
+      "sentiment_score": -10,
+      "confidence": 99,
+      "is_within_ad_read": false,
+      "is_speaker_affiliated": false,
+      "context_summary": "Reports on CEO Jensen Huang's congressional testimony regarding the company's ties to China and concerns about sales of its AI chips.",
+      "mentioned_as": "NVIDIA",
+      "episode": {
+        "episode_id": "ep_6anlxewemzm6xbvw",
+        "episode_title": "Worldwide News Network — Top of the Hour",
+        "posted_at": "2026-12-10T18:55:27+00:00",
+        "podcast": {
+          "podcast_id": "pd_dbka52z42zn52gez",
+          "podcast_name": "Worldwide News Network"
+        }
+      }
+    }
+  ],
+  "pagination": {
+    "total": 38274,
+    "per_page": 5,
+    "current_page": 1,
+    "last_page": 7655,
+    "from": 1,
+    "to": 5
+  }
+}

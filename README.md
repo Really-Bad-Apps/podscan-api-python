@@ -130,6 +130,15 @@ with PodscanClient.from_env() as client:
     client.companies.trending(window="weekly")
     client.publishers.search(SearchParams(query="NPR"))
     client.charts.trending("us")
+
+    # Drill-downs from an ID you already have
+    client.publishers.podcasts("pb_...")
+    client.sponsors.podcasts("en_...")              # shows a sponsor advertised on
+    client.sponsors.trend("en_...")                 # sponsored episodes per day
+    client.companies.episodes("co_...")             # one row per mention
+    client.companies.mentions_timeseries("co_...")  # daily mentions, 90 days
+    client.entities.similar("en_...")
+    client.topics.related("tp_...")
     client.charts.categories("apple", "us")
 
     # Team endpoints use PODSCAN_TEAM_ID (read-only methods for now)

@@ -317,3 +317,21 @@ class RankingsParams:
             "limit": self.limit,
             "format": "json",
         }
+
+
+@dataclass(frozen=True)
+class SponsorPodcastsParams:
+    """GET /sponsors/{sponsor}/podcasts. sort defaults to prs_score on Podscan's side."""
+
+    sort: str | None = None
+    window: str | None = None
+    page: int | None = None
+    per_page: int | None = None
+
+    def to_params(self) -> dict[str, Any]:
+        return {
+            "sort": self.sort,
+            "window": self.window,
+            "page": self.page,
+            "per_page": self.per_page,
+        }
