@@ -1,0 +1,109 @@
+{
+  "podcast_id": "pd_ymlwx562bdyj8aop",
+  "podcast_name": "Jocko Podcast",
+  "days_used": 7,
+  "chart_history": [
+    {
+      "date": "2026-12-10",
+      "rank": 1,
+      "country": "us",
+      "category": "management",
+      "movement": "UNCHANGED",
+      "platform": "apple"
+    },
+    {
+      "date": "2026-12-10",
+      "rank": 17,
+      "country": "us",
+      "category": "business",
+      "movement": "UP",
+      "platform": "spotify"
+    },
+    {
+      "date": "2026-12-09",
+      "rank": 1,
+      "country": "us",
+      "category": "management",
+      "movement": "UNCHANGED",
+      "platform": "apple"
+    },
+    {
+      "date": "2026-12-09",
+      "rank": 19,
+      "country": "us",
+      "category": "business",
+      "movement": "DOWN",
+      "platform": "spotify"
+    },
+    {
+      "date": "2026-12-08",
+      "rank": 1,
+      "country": "us",
+      "category": "management",
+      "movement": "UNCHANGED",
+      "platform": "apple"
+    },
+    {
+      "date": "2026-12-08",
+      "rank": 18,
+      "country": "us",
+      "category": "business",
+      "movement": "UNCHANGED",
+      "platform": "spotify"
+    }
+  ],
+  "trends": {
+    "trends": [
+      {
+        "platform": "apple",
+        "category": "management",
+        "country": "us",
+        "first_rank": 1,
+        "last_rank": 1,
+        "first_date": "2026-12-03",
+        "last_date": "2026-12-10",
+        "change": 0,
+        "direction": "stable",
+        "highest_rank": 1,
+        "highest_date": "2026-12-03"
+      },
+      {
+        "platform": "spotify",
+        "category": "business",
+        "country": "us",
+        "first_rank": 19,
+        "last_rank": 17,
+        "first_date": "2026-12-03",
+        "last_date": "2026-12-10",
+        "change": 2,
+        "direction": "up",
+        "highest_rank": 17,
+        "highest_date": "2026-12-04"
+      }
+    ],
+    "summary": {
+      "overall": "strongly_up",
+      "highest_rank": 1,
+      "platforms": {
+        "apple": {
+          "up": 0,
+          "down": 0,
+          "stable": 1,
+          "highest_rank": 1,
+          "categories": [
+            "management"
+          ]
+        },
+        "spotify": {
+          "up": 1,
+          "down": 0,
+          "stable": 0,
+          "highest_rank": 17,
+          "categories": [
+            "business"
+          ]
+        }
+      }
+    }
+  }
+}

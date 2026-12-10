@@ -26,6 +26,7 @@ from podscan_api.exceptions import (
 )
 from podscan_api.params import (
     AudienceOverlapParams,
+    DiscoverParams,
     EntitySearchParams,
     EpisodeSearchParams,
     PageParams,
@@ -48,6 +49,7 @@ __all__ = [
     "APIErrorDetails",
     "ApiResponse",
     "AudienceOverlapParams",
+    "DiscoverParams",
     "AuthenticationError",
     "BulkEpisodesResult",
     "ConcurrencyLimitError",

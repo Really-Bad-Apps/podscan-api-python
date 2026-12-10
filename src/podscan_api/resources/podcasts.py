@@ -5,12 +5,14 @@ from typing import Any
 from podscan_api.exceptions import NotFoundError
 from podscan_api.models._parse import as_dict
 from podscan_api.models.common import Page, parse_items
+from podscan_api.models.charts import ChartHistory, Discovery
 from podscan_api.models.audience import Demographics, PodcastBrandSafety
 from podscan_api.models.episode import Episode
 from podscan_api.models.overlap import AudienceOverlap, PodcastRankings
 from podscan_api.models.people import LatestGuests, LatestSponsors, PodcastAnalysis
 from podscan_api.models.podcast import Podcast
 from podscan_api.params import (
+    DiscoverParams,
     RankingsParams,
     AudienceOverlapParams,
     PodcastEpisodesParams,
@@ -119,6 +121,19 @@ class PodcastsResource(Resource):
         assessed episode, plus a risk summary over the last 10. None on 404."""
         data = self._get_object(f"/podcasts/{podcast_id}/brand-safety")
         return PodcastBrandSafety.from_dict(data) if data else None
+
+    def chart_history(self, podcast_id: str, days: int | None = None) -> ChartHistory:
+        """GET /podcasts/{podcast}/chart-history: daily ranks on every chart the show
+        appears in, plus trend per chart. days 7-30 (Podscan's default when None)."""
+        response = self._get(f"/podcasts/{podcast_id}/chart-history", {"days": days})
+        return ChartHistory.from_dict(as_dict(response.data))
+
+    def discover(self, podcast_id: str, params: DiscoverParams | None = None) -> Discovery:
+        """GET /podcasts/{podcast}/discover: similar shows from Podscan's vector
+        indices, each with a 0-1 similarity_score, closest first."""
+        query = (params or DiscoverParams()).to_params()
+        response = self._get(f"/podcasts/{podcast_id}/discover", query)
+        return Discovery.from_dict(as_dict(response.data))
 
     def _optional(self, path: str) -> dict[str, Any] | None:
         """A flat object, or None on 404 or when the payload names no episode."""

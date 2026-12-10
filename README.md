@@ -102,7 +102,7 @@ with PodscanClient.from_env() as client:
 ### Related shows and rankings
 
 ```python
-from podscan_api import AudienceOverlapParams, RankingsParams
+from podscan_api import AudienceOverlapParams, DiscoverParams, RankingsParams
 
 with PodscanClient.from_env() as client:
     similar = client.podcasts.related("pd_...")      # full Podcast records
@@ -114,6 +114,16 @@ with PodscanClient.from_env() as client:
     # Slow endpoint: waits up to 120s by default instead of the client's 30s
     top = client.podcasts.rankings(RankingsParams(min_score=90, limit=50))
     print(top.total_count, [p.podcast_name for p in top.podcasts])
+
+    history = client.podcasts.chart_history("pd_...", days=30)   # days 7-30
+    print(history.overall)                           # e.g. strongly_up
+    for trend in history.trends:
+        print(trend.platform, trend.category, trend.first_rank, "->", trend.last_rank)
+
+    # Vector-similar shows; unknown index names fall back to "content"
+    found = client.podcasts.discover("pd_...", DiscoverParams(limit=10))
+    for match in found.podcasts:
+        print(match.similarity_score, match.podcast.podcast_name)
 ```
 
 ### Audience demographics and brand safety

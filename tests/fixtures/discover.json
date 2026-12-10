@@ -1,0 +1,345 @@
+{
+  "similar_podcasts": [
+    {
+      "podcast_id": "pd_lz3od9wqeg29vxa8",
+      "podcast_guid": "2975765f-8cb4-5a4c-a4f0-234dc22bc491",
+      "podcast_name": "Business Wars",
+      "podcast_name_display": "Business Wars",
+      "podcast_url": "https://www.wondery.com/shows/business-wars/?utm_source=rss",
+      "podcast_description": "<p>Netflix vs. HBO. Nike vs. Adidas. Business is war. Sometimes the prize is your wallet or your attention. Sometimes, it’s just the fun of beating the other guy. The outcome of these battles shapes what we buy and how we live. <em>Business Wars</em> gives you the unauthorized, real story of what dr",
+      "podcast_image_url": "https://content.production.cdn.art19.com/images/34/29/26/01/34292601-ccef-4aa1-abe0-2e685c0f2755/1e437ac3c542b208cfdc97cb723343409e3a67fdacbe87aeec961e690d9b9726bc9ed4e28a9bb9af5f520d623416da7a8a081f8a435b7a3ed6ec98f20215f809.jpeg",
+      "podcast_categories": [
+        {
+          "category_id": "ct_o9mjlawxowkdy3rp",
+          "category_name": "business"
+        },
+        {
+          "category_id": "ct_pr6a94nganez2dk3",
+          "category_name": "management"
+        },
+        {
+          "category_id": "ct_rzemq35lo459x27d",
+          "category_name": "history"
+        }
+      ],
+      "podcast_iab_categories": [
+        {
+          "iab_category_id": "ic_rwjp47zo57ame3q8",
+          "unique_id": "113",
+          "name": "Apparel Industry",
+          "tier_path": "Business and Finance > Industries > Apparel Industry",
+          "confidence": "0.9250"
+        },
+        {
+          "iab_category_id": "ic_jngxlw9k4qz25q8p",
+          "unique_id": "338",
+          "name": "Music",
+          "tier_path": "Entertainment > Music",
+          "confidence": "0.9250"
+        },
+        {
+          "iab_category_id": "ic_xvpg6k9gweaol7dn",
+          "unique_id": "53",
+          "name": "Business",
+          "tier_path": "Business and Finance > Business",
+          "confidence": "0.9000"
+        }
+      ],
+      "podcast_has_guests": true,
+      "podcast_has_sponsors": true,
+      "feed_blocked": false,
+      "feed_block": {
+        "itunes_block": false,
+        "podcast_block": false,
+        "podcast_block_platforms": []
+      },
+      "podcast_itunes_id": "1335814741",
+      "podcast_spotify_id": "6RbJUsaOaboqSBqQUfdQtR",
+      "podcast_reach_score": 99,
+      "podcast_days_between_episodes": 4.5,
+      "podcast_release_frequency": "Several times a week",
+      "diarization_status": "diarization_recommended",
+      "diarization_enabled": true,
+      "publisher_name": "Audible Original",
+      "publisher_ids": [
+        "pb_dkm7agnnjxg3yxwn",
+        "pb_ar8d92p648wg2noq",
+        "pb_yk6l5ro8x8d5oaxp"
+      ],
+      "brand_safety": {
+        "framework": "GARM",
+        "risk_level": "medium",
+        "recommendation": "safe_for_all"
+      },
+      "reach": {
+        "itunes": {
+          "itunes_rating_average": "4.6",
+          "itunes_rating_count": "12633",
+          "itunes_rating_count_bracket": "5k-20k"
+        },
+        "spotify": {
+          "spotify_rating_average": "4.8",
+          "spotify_rating_count": "2900",
+          "spotify_rating_count_bracket": "1k-5k"
+        },
+        "audience_size": 706500,
+        "social_links": [],
+        "email": "contact@example.com",
+        "feed_email": "contact@example.com",
+        "feed_email_type": "direct",
+        "website": "https://www.wondery.com/shows/business-wars/?utm_source=rss"
+      },
+      "rss_url": "https://rss.art19.com/business-wars",
+      "rss_url_normalized": "rss.art19.com/business-wars",
+      "is_active": true,
+      "episode_count": 718,
+      "episodes_in_database": 795,
+      "audio_removed_episodes": 1,
+      "language": "en",
+      "region": "us",
+      "last_posted_at": "2026-12-08T08:00:00+00:00",
+      "last_scanned_at": "2026-12-08T21:06:19+00:00",
+      "created_at": "2024-01-31T10:01:04+00:00",
+      "updated_at": "2026-12-10T08:49:11+00:00",
+      "is_duplicate": false,
+      "is_duplicate_of": null,
+      "avg_episode_duration": 2293,
+      "avg_episode_duration_display": "38m",
+      "listener_engagement": null,
+      "podcast_summary": {
+        "tone": "investigative, narrative",
+        "style": "Narrative reporting podcast with multi-part series, expert interviews, and investigative storytelling.",
+        "keywords": [
+          "corporate competition",
+          "business history",
+          "meatpacking industry"
+        ],
+        "generated_at": "2026-11-23T09:06:02+00:00",
+        "summary_long": "Business Wars examines conflicts between major companies and the forces shaping their industries. Recent episodes investigate the consolidation and pricing power of the U.S. beef business, including meatpacking disruptions during COVID-19, corporate growth, and rising consumer prices. The feed also ",
+        "summary_short": "Business and investigative narrative podcast for listeners interested in corporate industries and true-crime cases.",
+        "summary_medium": "Business Wars investigates corporate rivalries and industry forces, with recent series examining beef consolidation and prices alongside serialized true-crime stories. Episodes combine reported context, expert perspectives, and multi-part narratives.",
+        "target_audience": "Listeners interested in how corporate power shapes industries and in serialized investigations of unresolved crimes.",
+        "recent_episode_summaries": [
+          {
+            "title": "LISTEN NOW: My Mom's Murder Season 2",
+            "summary": "Lauren Malloy continues investigating her mother Lori’s 1993 death as DNA results, old recordings, and family history raise new questions.",
+            "posted_at": "2026-11-23T08:30:00+00:00",
+            "episode_id": "ep_9lmar2gade94j2nw"
+          },
+          {
+            "title": "Big Beef: The War on Your Wallet | Can the Beef Industry Survive? | 4",
+            "summary": "David and food and agriculture writer Chloe Sorvino examine record-high beef prices and the pressures facing the U.S. beef industry.",
+            "posted_at": "2026-11-19T08:00:00+00:00",
+            "episode_id": "ep_y7q4r8dqd7y6jzpn"
+          },
+          {
+            "title": "Big Beef: The War on Your Wallet | Mystery Meat | 3",
+            "summary": "The episode explores how COVID-19 disrupted concentrated meatpacking operations and renewed questions about the power of large processors.",
+            "posted_at": "2026-11-18T08:00:00+00:00",
+            "episode_id": "ep_g9m8rabp5nqzxz2q"
+          }
+        ]
+      },
+      "recent_companies": [
+        {
+          "company_id": "co_mla9d7y9ad42wg6y",
+          "name": "Sonos Inc",
+          "ticker": "SONO",
+          "exchange": "NASDAQ",
+          "security_type": "common_stock",
+          "status": "active",
+          "mention_count": 156,
+          "episode_count": 1,
+          "last_mentioned_at": "2026-12-02T08:00:00+00:00"
+        },
+        {
+          "company_id": "co_omla9d7yz6q2wg6y",
+          "name": "INTERNATIONAL BUSINESS MACHINES CORP",
+          "ticker": "IBM",
+          "exchange": "NYSE",
+          "security_type": "common_stock",
+          "status": "active",
+          "mention_count": 66,
+          "episode_count": 2,
+          "last_mentioned_at": "2018-04-24T07:05:00+00:00"
+        },
+        {
+          "company_id": "co_kyv58qdvllq29xol",
+          "name": "DraftKings Inc.",
+          "ticker": "DKNG",
+          "exchange": "NASDAQ",
+          "security_type": "common_stock",
+          "status": "active",
+          "mention_count": 38,
+          "episode_count": 1,
+          "last_mentioned_at": "2026-09-23T07:00:00+00:00"
+        }
+      ],
+      "similarity_score": 0.9059
+    },
+    {
+      "podcast_id": "pd_dbka52zdxx452gez",
+      "podcast_guid": "90a75771-944d-5747-adf2-f596a6a0b214",
+      "podcast_name": "Business Wars (Membership Edition)",
+      "podcast_name_display": "Business Wars (Membership Edition)",
+      "podcast_url": "https://www.wondery.com/shows/business-wars/?utm_source=rss",
+      "podcast_description": "<p>Netflix vs. HBO. Nike vs. Adidas. Business is war. Sometimes the prize is your wallet or your attention. Sometimes, it’s just the fun of beating the other guy. The outcome of these battles shapes what we buy and how we live. <em>Business Wars</em> gives you the unauthorized, real story of what dr",
+      "podcast_image_url": "https://content.production.cdn.art19.com/images/34/29/26/01/34292601-ccef-4aa1-abe0-2e685c0f2755/1e437ac3c542b208cfdc97cb723343409e3a67fdacbe87aeec961e690d9b9726bc9ed4e28a9bb9af5f520d623416da7a8a081f8a435b7a3ed6ec98f20215f809.jpeg",
+      "podcast_categories": [
+        {
+          "category_id": "ct_o9mjlawxowkdy3rp",
+          "category_name": "business"
+        },
+        {
+          "category_id": "ct_pr6a94nganez2dk3",
+          "category_name": "management"
+        },
+        {
+          "category_id": "ct_rzemq35lo459x27d",
+          "category_name": "history"
+        }
+      ],
+      "podcast_iab_categories": [],
+      "podcast_has_guests": true,
+      "podcast_has_sponsors": true,
+      "feed_blocked": true,
+      "feed_block": {
+        "itunes_block": true,
+        "podcast_block": false,
+        "podcast_block_platforms": []
+      },
+      "podcast_itunes_id": "0",
+      "podcast_spotify_id": "6RbJUsaOaboqSBqQUfdQtR",
+      "podcast_reach_score": 23,
+      "podcast_days_between_episodes": 4.4,
+      "podcast_release_frequency": "Several times a week",
+      "diarization_status": null,
+      "diarization_enabled": false,
+      "publisher_name": "Audible Original",
+      "publisher_ids": [
+        "pb_ar8d92p648wg2noq",
+        "pb_yk6l5ro8x8d5oaxp"
+      ],
+      "brand_safety": {
+        "framework": "GARM",
+        "risk_level": "none",
+        "recommendation": "safe_for_all"
+      },
+      "reach": {
+        "itunes": {
+          "itunes_rating_average": "",
+          "itunes_rating_count": "",
+          "itunes_rating_count_bracket": "0-10"
+        },
+        "spotify": {
+          "spotify_rating_average": "",
+          "spotify_rating_count": "",
+          "spotify_rating_count_bracket": "0-10"
+        },
+        "audience_size": 500,
+        "social_links": [],
+        "email": "contact@example.com",
+        "feed_email": "contact@example.com",
+        "feed_email_type": "direct",
+        "website": "https://www.wondery.com/shows/business-wars/?utm_source=rss"
+      },
+      "rss_url": "https://rss.art19.com/alternate_feeds/user/business-wars/zHh2DRcFii2YtB-TT22lDPPxY8oJfxKe",
+      "rss_url_normalized": "rss.art19.com/alternate_feeds/user/business-wars/zhh2drcfii2ytb-tt22ldppxy8ojfxke",
+      "is_active": false,
+      "episode_count": 734,
+      "episodes_in_database": 9,
+      "audio_removed_episodes": 0,
+      "language": "en",
+      "region": "us",
+      "last_posted_at": "2026-11-25T08:00:00+00:00",
+      "last_scanned_at": "2026-11-25T08:27:13+00:00",
+      "created_at": "2026-09-04T07:41:54+00:00",
+      "updated_at": "2026-11-27T02:42:31+00:00",
+      "is_duplicate": true,
+      "is_duplicate_of": "pd_lz3od9wqeg29vxa8",
+      "avg_episode_duration": 2645,
+      "avg_episode_duration_display": "44m",
+      "listener_engagement": null,
+      "podcast_summary": {
+        "tone": "narrative, analytical",
+        "style": "Serialized narrative histories with occasional expert interviews.",
+        "keywords": [
+          "corporate rivalries",
+          "business history",
+          "market competition"
+        ],
+        "generated_at": "2026-11-25T08:18:56+00:00",
+        "summary_long": "Business Wars (Membership Edition) tells narrative stories of competition between companies, tracing how strategic choices, market shifts, and industry conditions shape their fortunes. Recent episodes cover Sonos’s effort to create whole-home digital music technology, consolidation and disruption in",
+        "summary_short": "Narrative business-history podcast for listeners interested in corporate rivalries and industry change.",
+        "summary_medium": "Business Wars (Membership Edition) tells serialized, narrative histories of corporate rivalries and the industries around them. Episodes connect company decisions to shifts in technology, consumer behavior, and market structure, with occasional expert interviews.",
+        "target_audience": "Listeners interested in how company rivalries, industry shifts, and strategic decisions shape business outcomes.",
+        "recent_episode_summaries": [
+          {
+            "title": "Sonos: Out of Sync | The Perfectionists | 1",
+            "summary": "The episode follows John MacFarlane and his team as they develop Sonos’s whole-home digital music system despite the technology and infrastructure challenges of the early 2000s.",
+            "posted_at": "2026-11-25T08:00:00+00:00",
+            "episode_id": "ep_lz2qx7b6y725jkg3"
+          },
+          {
+            "title": "Big Beef: The War on Your Wallet | Can the Beef Industry Survive? | 4",
+            "summary": "David speaks with food and agriculture writer Chloe Sorvino about record-high U.S. beef prices and the pressures facing the beef industry.",
+            "posted_at": "2026-11-19T08:00:00+00:00",
+            "episode_id": "ep_lz2qx7b9b75pjkg3"
+          },
+          {
+            "title": "Big Beef: The War on Your Wallet | Mystery Meat | 3",
+            "summary": "The episode examines how COVID-19 disrupted consolidated meatpacking operations and raises questions about the power and structure of the U.S. beef industry.",
+            "posted_at": "2026-11-04T08:02:00+00:00",
+            "episode_id": "ep_dm5bxopkdvnqjg2k"
+          }
+        ]
+      },
+      "recent_companies": [
+        {
+          "company_id": "co_orpem75wdv759v62",
+          "name": "Polaris Inc.",
+          "ticker": "PII",
+          "exchange": "NYSE",
+          "security_type": "common_stock",
+          "status": "active",
+          "mention_count": 20,
+          "episode_count": 1,
+          "last_mentioned_at": "2026-10-21T07:01:00+00:00"
+        },
+        {
+          "company_id": "co_2gmjd4bzpl4b85vk",
+          "name": "TYSON FOODS, INC.",
+          "ticker": "TSN",
+          "exchange": "NYSE",
+          "security_type": "common_stock",
+          "status": "active",
+          "mention_count": 5,
+          "episode_count": 1,
+          "last_mentioned_at": "2026-11-04T08:02:00+00:00"
+        },
+        {
+          "company_id": "co_zdy89kqkr4ga65nl",
+          "name": "BERKSHIRE HATHAWAY INC",
+          "ticker": "BRK-B",
+          "exchange": "NYSE",
+          "security_type": "common_stock",
+          "status": "active",
+          "mention_count": 3,
+          "episode_count": 1,
+          "last_mentioned_at": "2026-10-21T07:01:00+00:00"
+        }
+      ],
+      "similarity_score": 0.9055
+    }
+  ],
+  "meta": {
+    "podcast_id": "pd_ymlwx562bdyj8aop",
+    "indices": [
+      "content"
+    ],
+    "weights": {
+      "content": 1
+    },
+    "count": 3
+  }
+}

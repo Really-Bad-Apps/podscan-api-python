@@ -335,3 +335,17 @@ class SponsorPodcastsParams:
             "page": self.page,
             "per_page": self.per_page,
         }
+
+
+@dataclass(frozen=True)
+class DiscoverParams:
+    """GET /podcasts/{podcast}/discover. indices are Podscan's vector indices
+    ("content" is the default); weights pair with indices by position. Unknown
+    index names are ignored by Podscan. limit up to 50."""
+
+    indices: list[str] | None = None
+    weights: list[float] | None = None
+    limit: int | None = None
+
+    def to_params(self) -> dict[str, Any]:
+        return {"indices[]": self.indices, "weights[]": self.weights, "limit": self.limit}

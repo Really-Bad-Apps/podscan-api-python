@@ -17,6 +17,15 @@ from podscan_api.models.audience import (
     Share,
     TechnologyAdoption,
 )
+from podscan_api.models.charts import (
+    ChartHistory,
+    ChartPosition,
+    ChartTrend,
+    Discovery,
+    IndexWeight,
+    PlatformTrend,
+    SimilarPodcast,
+)
 from podscan_api.models.common import Category, IabCategory, Page, Pagination, Team
 from podscan_api.models.discovery import (
     ChartCategory,
@@ -94,7 +103,10 @@ __all__ = [
     "CatchupSummary",
     "Category",
     "ChartCategory",
+    "ChartHistory",
+    "ChartPosition",
     "ChartShow",
+    "ChartTrend",
     "Company",
     "CompanyEpisodeMention",
     "CompanyMention",
@@ -102,6 +114,7 @@ __all__ = [
     "ContentHabits",
     "Country",
     "Demographics",
+    "Discovery",
     "EnclosureLookup",
     "Entity",
     "EntityAppearance",
@@ -118,6 +131,7 @@ __all__ = [
     "HeadlineReasons",
     "IabCategory",
     "IdeologicalLeaning",
+    "IndexWeight",
     "LatestGuests",
     "LatestSponsors",
     "LivingEnvironment",
@@ -127,6 +141,7 @@ __all__ = [
     "Page",
     "Pagination",
     "PlatformRating",
+    "PlatformTrend",
     "Podcast",
     "PodcastAnalysis",
     "PodcastBrandSafety",
@@ -141,6 +156,7 @@ __all__ = [
     "RiskAggregation",
     "RiskCount",
     "Share",
+    "SimilarPodcast",
     "SocialLink",
     "Sponsor",
     "SponsorSegment",
