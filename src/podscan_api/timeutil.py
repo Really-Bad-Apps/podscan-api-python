@@ -18,7 +18,10 @@ def parse_timestamp(value: str | int | float | None) -> int | None:
     if value is None or isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
-        return int(value)
+        try:
+            return int(value)
+        except (OverflowError, ValueError):  # inf / nan
+            return None
     text = value.strip()
     if not text:
         return None

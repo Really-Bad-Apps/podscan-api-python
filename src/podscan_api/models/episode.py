@@ -135,7 +135,8 @@ class SponsorSegment:
 
 @dataclass(frozen=True)
 class CompanyMention:
-    """A publicly traded company mentioned editorially in the episode."""
+    """A publicly traded company mentioned in the episode. mention_count splits into
+    ad_mention_count and editorial_mention_count; mentioned_as is the spoken name."""
 
     company_id: str
     name: str | None = None
@@ -143,6 +144,11 @@ class CompanyMention:
     exchange: str | None = None
     mention_id: str | None = None
     mention_count: int | None = None
+    ad_mention_count: int | None = None
+    editorial_mention_count: int | None = None
+    is_within_ad_read: bool | None = None
+    is_speaker_affiliated: bool | None = None
+    mentioned_as: str | None = None
     salience: int | None = None
     sentiment: str | None = None
     sentiment_score: int | None = None
@@ -158,6 +164,11 @@ class CompanyMention:
             exchange=get_str(data, "exchange"),
             mention_id=get_str(data, "mention_id"),
             mention_count=get_int(data, "mention_count"),
+            ad_mention_count=get_int(data, "ad_mention_count"),
+            editorial_mention_count=get_int(data, "editorial_mention_count"),
+            is_within_ad_read=get_bool(data, "is_within_ad_read"),
+            is_speaker_affiliated=get_bool(data, "is_speaker_affiliated"),
+            mentioned_as=get_str(data, "mentioned_as"),
             salience=get_int(data, "salience"),
             sentiment=get_str(data, "sentiment"),
             sentiment_score=get_int(data, "sentiment_score"),

@@ -141,6 +141,14 @@ def test_concurrency_limit_is_retried_even_for_post(make_client, sleeper) -> Non
     assert sleeper.waits == [1.0]
 
 
+def test_concurrency_limit_raises_when_retries_run_out(make_client, sleeper) -> None:
+    client, _ = make_client([_json(429, CONCURRENCY, {"Retry-After": "1"})], max_retries=0)
+    with pytest.raises(ConcurrencyLimitError) as caught:
+        client.get("/episodes/recent")
+    assert caught.value.error_code == "concurrency_limit_exceeded"
+    assert sleeper.waits == []
+
+
 def test_retries_give_up_after_max_retries(make_client, sleeper) -> None:
     responses = [_json(429, PER_MINUTE, {"Retry-After": "1"}) for _ in range(3)]
     client, handler = make_client(responses, max_retries=2)

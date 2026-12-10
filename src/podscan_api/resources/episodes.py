@@ -18,7 +18,7 @@ from podscan_api.params import (
     RecentEpisodesParams,
     TranscriptOptions,
 )
-from podscan_api.resources._base import Resource, unwrap, unwrap_object
+from podscan_api.resources._base import Resource, path_segment, unwrap, unwrap_object
 from podscan_api.responses import ApiResponse
 from podscan_api.timeutil import format_datetime
 
@@ -44,7 +44,7 @@ class EpisodesResource(Resource):
     def get(self, episode_id: str, transcript: TranscriptOptions | None = None) -> Episode:
         """GET /episodes/{episode}."""
         query = (transcript or TranscriptOptions()).to_params()
-        response = self._get(f"/episodes/{episode_id}", query)
+        response = self._get(f"/episodes/{path_segment(episode_id)}", query)
         return Episode.from_dict(unwrap_object(response.data, "episode") or {})
 
     def search(self, params: EpisodeSearchParams) -> Page[Episode]:
@@ -67,9 +67,10 @@ class EpisodesResource(Resource):
         """
         options = transcript or TranscriptOptions()
         limit = MAX_BULK_IDS_WITH_WORD_TIMESTAMPS if options.word_level_timestamps else MAX_BULK_IDS
-        if not episode_ids or len(set(episode_ids)) > limit:
+        unique_ids = list(dict.fromkeys(episode_ids))
+        if not unique_ids or len(unique_ids) > limit:
             raise ValueError(f"episode_ids must contain 1 to {limit} unique IDs")
-        body: dict[str, object] = {"episode_ids": episode_ids}
+        body: dict[str, object] = {"episode_ids": unique_ids}
         for key, value in options.to_params().items():
             if value is not None:
                 body[key] = value
@@ -96,13 +97,13 @@ class EpisodesResource(Resource):
         """GET /episodes/{episode}/entities: linked hosts, guests, sponsors, producers
         and mentions (en_ IDs, usable with client.entities). role narrows to one group,
         e.g. "guest"; the other groups then come back empty."""
-        response = self._get(f"/episodes/{episode_id}/entities", {"role": role})
+        response = self._get(f"/episodes/{path_segment(episode_id)}/entities", {"role": role})
         return EpisodeEntities.from_dict(as_dict(response.data))
 
     def demographics(self, episode_id: str) -> Demographics | None:
         """GET /episodes/{episode}/demographics: estimated audience for one episode,
         with a reason for each headline field. None when not analysed (404)."""
-        data = self._get_object(f"/episodes/{episode_id}/demographics")
+        data = self._get_object(f"/episodes/{path_segment(episode_id)}/demographics")
         if data is None:
             return None
         inner = unwrap_object(data, "demographics")
@@ -111,7 +112,7 @@ class EpisodesResource(Resource):
     def brand_safety(self, episode_id: str) -> EpisodeBrandSafety | None:
         """GET /episodes/{episode}/brand-safety: GARM assessment of one episode.
         None when the episode has not been assessed (404)."""
-        data = self._get_object(f"/episodes/{episode_id}/brand-safety")
+        data = self._get_object(f"/episodes/{path_segment(episode_id)}/brand-safety")
         return EpisodeBrandSafety.from_dict(data) if data else None
 
     def find_by_enclosure_urls(
@@ -193,7 +194,9 @@ class EpisodesResource(Resource):
         """GET /episodes/{episode}/transcript/download as txt, srt or vtt text."""
         if file_format not in TRANSCRIPT_FORMATS:
             raise ValueError(f"file_format must be one of {TRANSCRIPT_FORMATS}")
-        response = self._get(f"/episodes/{episode_id}/transcript/download", {"format": file_format})
+        response = self._get(
+            f"/episodes/{path_segment(episode_id)}/transcript/download", {"format": file_format}
+        )
         return response.data if isinstance(response.data, str) else ""
 
 

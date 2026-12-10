@@ -52,3 +52,21 @@ def test_format_round_trip() -> None:
     assert format_datetime(TS) == "2024-07-03 15:44:25"
     assert format_date(TS) == "2024-07-03"
     assert parse_timestamp(format_datetime(TS)) == TS
+
+
+@pytest.mark.parametrize(
+    "base_url", ["http://podscan.fm/api/v1", "podscan.fm/api/v1", "https://", "ftp://x"]
+)
+def test_config_requires_https_base_url(base_url: str) -> None:
+    with pytest.raises(PodscanConfigError):
+        PodscanConfig(api_key="k", base_url=base_url)
+
+
+def test_config_rejects_negative_retry_wait() -> None:
+    with pytest.raises(PodscanConfigError):
+        PodscanConfig(api_key="k", max_retry_wait_seconds=-1)
+
+
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf")])
+def test_parse_timestamp_ignores_non_finite(value: float) -> None:
+    assert parse_timestamp(value) is None

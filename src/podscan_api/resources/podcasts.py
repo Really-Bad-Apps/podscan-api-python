@@ -19,7 +19,7 @@ from podscan_api.params import (
     PodcastSearchParams,
     TranscriptOptions,
 )
-from podscan_api.resources._base import Resource, unwrap, unwrap_object
+from podscan_api.resources._base import Resource, path_segment, unwrap, unwrap_object
 from podscan_api.responses import ApiResponse
 from podscan_api.transport import RequestSpec
 
@@ -31,7 +31,7 @@ class PodcastsResource(Resource):
     def get(self, podcast_id: str) -> Podcast:
         """GET /podcasts/{podcast}. A merged ID resolves to the surviving podcast;
         check client.last_response.aliases_followed to store the new ID."""
-        response = self._get(f"/podcasts/{podcast_id}")
+        response = self._get(f"/podcasts/{path_segment(podcast_id)}")
         return Podcast.from_dict(unwrap_object(response.data, "podcast") or {})
 
     def search(self, params: PodcastSearchParams) -> Page[Podcast]:
@@ -44,7 +44,7 @@ class PodcastsResource(Resource):
     ) -> Page[Episode]:
         """GET /podcasts/{podcast}/episodes."""
         query = (params or PodcastEpisodesParams()).to_params()
-        response = self._get(f"/podcasts/{podcast_id}/episodes", query)
+        response = self._get(f"/podcasts/{path_segment(podcast_id)}/episodes", query)
         return self._page(response, "episodes", Episode.from_dict)
 
     def latest_episode(
@@ -52,7 +52,7 @@ class PodcastsResource(Resource):
     ) -> Episode | None:
         """GET /podcasts/{podcast}/latest/episode (cached ~30s by Podscan)."""
         query = (transcript or TranscriptOptions()).to_params()
-        response = self._get(f"/podcasts/{podcast_id}/latest/episode", query)
+        response = self._get(f"/podcasts/{path_segment(podcast_id)}/latest/episode", query)
         data = unwrap_object(response.data, "episode")
         return Episode.from_dict(data) if data else None
 
@@ -79,7 +79,7 @@ class PodcastsResource(Resource):
         """GET /podcasts/{podcast}/related_podcasts: similar shows as full podcast records
         (no similarity score is returned; order is Podscan's)."""
         params = {"similarity_source": similarity_source}
-        response = self._get(f"/podcasts/{podcast_id}/related_podcasts", params)
+        response = self._get(f"/podcasts/{path_segment(podcast_id)}/related_podcasts", params)
         return parse_items(unwrap(response.data, "related_podcasts"), Podcast.from_dict)
 
     def audience_overlap(
@@ -89,50 +89,50 @@ class PodcastsResource(Resource):
         Podscan's analytics sample. Empty results with source.reason set when there
         is not enough listener data (e.g. insufficient_listener_data)."""
         query = (params or AudienceOverlapParams()).to_params()
-        response = self._get(f"/podcasts/{podcast_id}/audience-overlap", query)
+        response = self._get(f"/podcasts/{path_segment(podcast_id)}/audience-overlap", query)
         return AudienceOverlap.from_dict(as_dict(response.data))
 
     def analysis(self, podcast_id: str) -> PodcastAnalysis:
         """GET /podcasts/{podcast}/analysis: guests, hosts and sponsors across recent
         episodes (with episode counts), plus a summary of the latest episode."""
-        response = self._get(f"/podcasts/{podcast_id}/analysis")
+        response = self._get(f"/podcasts/{path_segment(podcast_id)}/analysis")
         return PodcastAnalysis.from_dict(unwrap_object(response.data, "analysis") or {})
 
     def latest_guests(self, podcast_id: str) -> LatestGuests | None:
         """GET /podcasts/{podcast}/latest/guest: guests of the newest episode that had any.
         None when the podcast has no episode with guests."""
-        data = self._optional(f"/podcasts/{podcast_id}/latest/guest")
+        data = self._optional(f"/podcasts/{path_segment(podcast_id)}/latest/guest")
         return LatestGuests.from_dict(data) if data else None
 
     def latest_sponsors(self, podcast_id: str) -> LatestSponsors | None:
         """GET /podcasts/{podcast}/latest/sponsor: sponsors of the newest sponsored episode.
         None when the podcast has no sponsored episode."""
-        data = self._optional(f"/podcasts/{podcast_id}/latest/sponsor")
+        data = self._optional(f"/podcasts/{path_segment(podcast_id)}/latest/sponsor")
         return LatestSponsors.from_dict(data) if data else None
 
     def demographics(self, podcast_id: str) -> Demographics | None:
         """GET /podcasts/{podcast}/demographics: estimated audience profile across
         recent episodes. None when Podscan has no demographics for the show (404)."""
-        data = self._get_object(f"/podcasts/{podcast_id}/demographics")
+        data = self._get_object(f"/podcasts/{path_segment(podcast_id)}/demographics")
         return Demographics.from_dict(data) if data else None
 
     def brand_safety(self, podcast_id: str) -> PodcastBrandSafety | None:
         """GET /podcasts/{podcast}/brand-safety: GARM categories from the latest
         assessed episode, plus a risk summary over the last 10. None on 404."""
-        data = self._get_object(f"/podcasts/{podcast_id}/brand-safety")
+        data = self._get_object(f"/podcasts/{path_segment(podcast_id)}/brand-safety")
         return PodcastBrandSafety.from_dict(data) if data else None
 
     def chart_history(self, podcast_id: str, days: int | None = None) -> ChartHistory:
         """GET /podcasts/{podcast}/chart-history: daily ranks on every chart the show
         appears in, plus trend per chart. days 7-30 (Podscan's default when None)."""
-        response = self._get(f"/podcasts/{podcast_id}/chart-history", {"days": days})
+        response = self._get(f"/podcasts/{path_segment(podcast_id)}/chart-history", {"days": days})
         return ChartHistory.from_dict(as_dict(response.data))
 
     def discover(self, podcast_id: str, params: DiscoverParams | None = None) -> Discovery:
         """GET /podcasts/{podcast}/discover: similar shows from Podscan's vector
         indices, each with a 0-1 similarity_score, closest first."""
         query = (params or DiscoverParams()).to_params()
-        response = self._get(f"/podcasts/{podcast_id}/discover", query)
+        response = self._get(f"/podcasts/{path_segment(podcast_id)}/discover", query)
         return Discovery.from_dict(as_dict(response.data))
 
     def _optional(self, path: str) -> dict[str, Any] | None:

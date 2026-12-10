@@ -5,7 +5,7 @@ from collections.abc import Iterator
 from podscan_api.models._parse import as_dict, get_bool, get_str
 from podscan_api.models.common import parse_items
 from podscan_api.models.platform import CursorPage, IdentityChange, PlatformStats
-from podscan_api.resources._base import Resource, unwrap, unwrap_object
+from podscan_api.resources._base import Resource, path_segment, unwrap, unwrap_object
 
 
 class StatsResource(Resource):
@@ -45,5 +45,5 @@ class IdentityChangesResource(Resource):
 
     def get(self, change_id: str) -> IdentityChange:
         """GET /identity-changes/{change}: one change by its ix_ ID."""
-        response = self._get(f"/identity-changes/{change_id}")
+        response = self._get(f"/identity-changes/{path_segment(change_id)}")
         return IdentityChange.from_dict(unwrap_object(response.data, "change") or {})

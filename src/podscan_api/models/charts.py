@@ -17,6 +17,7 @@ from podscan_api.models._parse import (
     get_str_list,
     get_timestamp,
 )
+from podscan_api.models.common import parse_items
 from podscan_api.models.podcast import Podcast
 
 
@@ -129,18 +130,12 @@ class ChartHistory:
         # The trend block is nested twice: {"trends": {"trends": [...], "summary": {...}}}.
         trend_block = as_dict(data.get("trends"))
         summary = as_dict(trend_block.get("summary"))
-        positions: list[ChartPosition] = []
-        for item in as_list(data.get("chart_history")):
-            positions.append(ChartPosition.from_dict(item))
-        trends: list[ChartTrend] = []
-        for item in as_list(trend_block.get("trends")):
-            trends.append(ChartTrend.from_dict(item))
         return cls(
             podcast_id=get_str(data, "podcast_id") or "",
             podcast_name=get_str(data, "podcast_name"),
             days=get_int(data, "days_used"),
-            positions=positions,
-            trends=trends,
+            positions=parse_items(data.get("chart_history"), ChartPosition.from_dict),
+            trends=parse_items(trend_block.get("trends"), ChartTrend.from_dict),
             overall=get_str(summary, "overall"),
             highest_rank=get_int(summary, "highest_rank"),
             platforms=_platform_trends(summary.get("platforms")),

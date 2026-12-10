@@ -97,7 +97,7 @@ class Topic:
             occurrences=occurrences,
             latest_occurrence=get_timestamp(data, "latest_occurrence"),
             momentum=TopicMomentum.from_dict(data.get("momentum")),
-            related_topics=parse_items(data.get("related_topics"), TopicRef.from_dict),
+            related_topics=parse_related_topics(data.get("related_topics")),
             recent_occurrences=parse_items(
                 data.get("recent_occurrences"), TopicOccurrence.from_dict
             ),
@@ -169,6 +169,7 @@ class EntityAppearance:
     episode: Episode | None = None
     company: str | None = None
     occupation: str | None = None
+    industry: str | None = None
     speaker_label: str | None = None
     created_at: int | None = None
     raw: dict[str, Any] = field(default_factory=dict, repr=False, compare=False)
@@ -183,6 +184,7 @@ class EntityAppearance:
             episode=Episode.from_dict(episode) if episode else None,
             company=get_str(metadata, "company"),
             occupation=get_str(metadata, "occupation"),
+            industry=get_str(metadata, "industry"),
             speaker_label=get_str(metadata, "speaker_label"),
             created_at=get_timestamp(data, "created_at"),
             raw=data,
@@ -236,6 +238,8 @@ class Company:
     status: str | None = None
     security_type: str | None = None
     mentions: int | None = None
+    ad_mentions: int | None = None
+    editorial_mentions: int | None = None
     episodes: int | None = None
     previous_mentions: int | None = None
     momentum: float | None = None
@@ -251,6 +255,8 @@ class Company:
             status=get_str(data, "status"),
             security_type=get_str(data, "security_type"),
             mentions=get_int(data, "mentions"),
+            ad_mentions=get_int(data, "ad_mentions"),
+            editorial_mentions=get_int(data, "editorial_mentions"),
             episodes=get_int(data, "episodes"),
             previous_mentions=get_int(data, "previous_mentions"),
             momentum=get_float(data, "momentum"),
@@ -321,9 +327,13 @@ class ChartCategory:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "ChartCategory":
+        raw_subs = data.get("subcategories")
         subcategories: list[ChartCategory] = []
-        for slug, name in as_dict(data.get("subcategories")).items():
-            subcategories.append(cls(slug=str(slug), name=str(name)))
+        if isinstance(raw_subs, dict):  # Apple: {slug: name}
+            for slug in raw_subs:
+                subcategories.append(cls(slug=str(slug), name=get_str(raw_subs, slug)))
+        else:  # a list of category objects
+            subcategories = parse_items(raw_subs, ChartCategory.from_dict)
         return cls(
             slug=get_str(data, "slug") or "",
             name=get_str(data, "name"),

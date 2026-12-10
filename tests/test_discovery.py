@@ -78,6 +78,7 @@ def test_entity_appearances(make_client) -> None:
     assert appearance.appearance_id == "ap_zkvogjjw55x7g82e"
     assert appearance.role == "guest"
     assert appearance.speaker_label == "SPEAKER_02"
+    assert appearance.industry == "Artificial Intelligence"
     assert appearance.episode is not None
     assert appearance.episode.episode_id == "ep_dmnpjzw4yp7vj8oe"
     assert appearance.episode.sponsor_segments
@@ -101,6 +102,8 @@ def test_trending_companies(make_client) -> None:
     assert company.company_id == "co_a2ejr7w9mawq35pn"
     assert company.ticker == "BN"
     assert company.mentions == 424
+    assert company.editorial_mentions == 424
+    assert company.ad_mentions == 0
     assert company.momentum is None
 
 
@@ -111,6 +114,10 @@ def test_company_episodes(make_client) -> None:
     assert row.mention.mention_id == "cm_5rq8wm58m8zban2l"
     assert row.mention.mention_count == 13
     assert row.mention.sentiment == "negative"
+    assert row.mention.editorial_mention_count == 13
+    assert row.mention.ad_mention_count == 0
+    assert row.mention.is_within_ad_read is False
+    assert row.mention.mentioned_as == "NVIDIA"
     assert row.episode_id == "ep_ob23xbqygezkxn6l"
     assert row.episode is not None
     assert row.episode.podcast is not None

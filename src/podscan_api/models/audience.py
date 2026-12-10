@@ -12,6 +12,7 @@ All of these are Podscan's model estimates, not measured audience data.
 from dataclasses import dataclass, field
 from typing import Any
 
+from podscan_api.models.common import parse_items
 from podscan_api.models._parse import (
     as_dict,
     as_list,
@@ -254,10 +255,7 @@ class BrandSafetyCategory:
 
 
 def parse_categories(value: Any) -> list[BrandSafetyCategory]:
-    categories: list[BrandSafetyCategory] = []
-    for item in as_list(value):
-        categories.append(BrandSafetyCategory.from_dict(item))
-    return categories
+    return parse_items(value, BrandSafetyCategory.from_dict)
 
 
 @dataclass(frozen=True)

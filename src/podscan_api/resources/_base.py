@@ -2,6 +2,7 @@
 
 from collections.abc import Callable, Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
+from urllib.parse import quote
 
 from podscan_api.exceptions import NotFoundError
 from podscan_api.models._parse import as_dict
@@ -13,6 +14,18 @@ if TYPE_CHECKING:
     from podscan_api.client import PodscanClient
 
 T = TypeVar("T")
+
+
+def path_segment(value: str) -> str:
+    """Percent-encode one URL path segment (an ID, country code, category...).
+
+    IDs come from callers, possibly from untrusted input, so "/", "?", "#" and
+    dot-segments must not be able to reach a different endpoint.
+    """
+    text = str(value)
+    if text in ("", ".", ".."):
+        raise ValueError(f"invalid path segment: {text!r}")
+    return quote(text, safe="")
 
 
 def unwrap(data: Any, key: str) -> Any:

@@ -1,6 +1,7 @@
 """Client configuration."""
 
 import os
+from urllib.parse import urlsplit
 from collections.abc import Mapping
 from dataclasses import dataclass
 
@@ -40,6 +41,12 @@ class PodscanConfig:
             raise PodscanConfigError("max_retries must be >= 0")
         if self.timeout_seconds <= 0:
             raise PodscanConfigError("timeout_seconds must be > 0")
+        if self.max_retry_wait_seconds < 0:
+            raise PodscanConfigError("max_retry_wait_seconds must be >= 0")
+        # The API key travels in a header on every request: never send it in clear.
+        parts = urlsplit(self.base_url)
+        if parts.scheme != "https" or not parts.netloc:
+            raise PodscanConfigError("base_url must be an https:// URL")
 
     def __repr__(self) -> str:
         # Never expose the API key in logs or tracebacks.

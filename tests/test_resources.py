@@ -181,6 +181,13 @@ def test_bulk_rejects_too_many_ids(make_client) -> None:
         )
 
 
+def test_bulk_sends_each_id_once(make_client) -> None:
+    client, handler = make_client([ok({"episodes": []})])
+    client.episodes.bulk(["ep_1", "ep_2", "ep_1", "ep_1"])
+    sent = json.loads(handler.requests[0].content)
+    assert sent["episode_ids"] == ["ep_1", "ep_2"]
+
+
 def test_find_podcast_returns_none_on_404(make_client) -> None:
     client, _ = make_client([httpx.Response(404, json={"message": "Not found"})])
     assert client.podcasts.find_by_itunes_id("123") is None

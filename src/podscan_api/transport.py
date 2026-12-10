@@ -168,7 +168,7 @@ class Transport:
                 follow_redirects=True,
                 timeout=self._timeout(spec),
             )
-        except httpx.HTTPError as error:
+        except (httpx.HTTPError, httpx.InvalidURL) as error:
             raise PodscanTransportError(f"{spec.method} {spec.path} failed: {error}") from error
         self.last_rate_limit = RateLimitInfo.from_headers(response.headers)
         if response.status_code >= 400:

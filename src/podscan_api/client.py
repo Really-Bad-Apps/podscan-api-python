@@ -38,9 +38,9 @@ class PodscanClient:
             page = client.episodes.search(EpisodeSearchParams(query="openai"))
 
     Endpoint groups: podcasts, episodes, categories, teams, topics, entities,
-    sponsors, companies, publishers, charts, and team (alerts, lists, reports for
-    the configured team ID). Endpoints without a
-    typed wrapper yet are reachable through get() / request().
+    sponsors, companies, publishers, charts, stats, identity_changes, exports,
+    and team (alerts, lists, reports for the configured team ID). Endpoints
+    without a typed wrapper are reachable through get() / request().
     """
 
     def __init__(

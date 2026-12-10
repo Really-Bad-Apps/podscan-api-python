@@ -5,7 +5,7 @@ from podscan_api.models._parse import as_dict, get_bool, get_str
 from podscan_api.models.common import parse_items
 from podscan_api.models.exports import EpisodeExports, ExportDelivery
 from podscan_api.models.platform import CursorPage
-from podscan_api.resources._base import Resource, unwrap, unwrap_object
+from podscan_api.resources._base import Resource, path_segment, unwrap, unwrap_object
 
 
 class ExportsResource(Resource):
@@ -30,6 +30,6 @@ class ExportsResource(Resource):
 
     def delivery(self, delivery_id: str) -> ExportDelivery:
         """GET /exports/deliveries/{id}: one delivery."""
-        response = self._get(f"/exports/deliveries/{delivery_id}")
+        response = self._get(f"/exports/deliveries/{path_segment(delivery_id)}")
         data = unwrap_object(response.data, "data") or as_dict(response.data)
         return ExportDelivery.from_dict(data)

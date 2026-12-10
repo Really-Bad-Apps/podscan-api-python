@@ -8,7 +8,7 @@ from podscan_api.models.discovery import (
     Country,
     parse_chart_categories,
 )
-from podscan_api.resources._base import Resource, unwrap
+from podscan_api.resources._base import Resource, path_segment, unwrap
 
 PLATFORMS = ("apple", "spotify")
 
@@ -30,16 +30,18 @@ class ChartsResource(Resource):
     def categories(self, platform: str, country: str) -> list[ChartCategory]:
         """GET /charts/{platform}/{country}/categories (platform: apple | spotify)."""
         _check_platform(platform)
-        response = self._get(f"/charts/{platform}/{country}/categories")
+        response = self._get(f"/charts/{path_segment(platform)}/{path_segment(country)}/categories")
         return parse_chart_categories(unwrap(response.data, "categories"))
 
     def chart(self, platform: str, country: str, category: str = "all") -> list[ChartShow]:
         """GET /charts/{platform}/{country}/{category}: the ranked shows in one chart."""
         _check_platform(platform)
-        response = self._get(f"/charts/{platform}/{country}/{category}")
+        response = self._get(
+            f"/charts/{path_segment(platform)}/{path_segment(country)}/{path_segment(category)}"
+        )
         return parse_items(unwrap(response.data, "shows"), ChartShow.from_dict)
 
     def trending(self, country: str) -> list[ChartShow]:
         """GET /charts/countries/{country}/trending: fastest-rising shows across platforms."""
-        response = self._get(f"/charts/countries/{country}/trending")
+        response = self._get(f"/charts/countries/{path_segment(country)}/trending")
         return parse_items(unwrap(response.data, "shows"), ChartShow.from_dict)
