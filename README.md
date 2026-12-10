@@ -36,10 +36,67 @@ Get an API key from your [Podscan dashboard](https://podscan.fm/user/api-tokens)
 ## Usage
 
 ```python
-import podscan_api
+from podscan_api import (
+    DailyLimitError,
+    EpisodeSearchParams,
+    PodcastEpisodesParams,
+    PodcastSearchParams,
+    PodscanClient,
+    TranscriptOptions,
+)
 
-# Usage examples will be added as the client is built.
+with PodscanClient.from_env() as client:
+    # Full-text search: AND / OR / NOT, "exact phrases", word*, "a b"~5
+    page = client.podcasts.search(PodcastSearchParams(query='"true crime"', per_page=10))
+    for podcast in page.items:
+        print(podcast.podcast_id, podcast.podcast_name, podcast.reach.audience_size)
+
+    # Episodes of a podcast, without transcripts (much faster)
+    episodes = client.podcasts.episodes(
+        "pd_...",
+        PodcastEpisodesParams(per_page=25, transcript=TranscriptOptions(exclude_transcript=True)),
+    )
+
+    # Transcript search across all podcasts
+    hits = client.episodes.search(
+        EpisodeSearchParams(query="openai", search_fields=["transcription"])
+    )
+
+    # One episode with a readable transcript
+    episode = client.episodes.get(
+        "ep_...", TranscriptOptions(transcript_formatter="paragraph_no_timestamps")
+    )
+
+    # Up to 250 episodes in one request
+    result = client.episodes.bulk(["ep_1", "ep_2"])
+
+    print(client.last_rate_limit.remaining)
 ```
+
+All dates are Unix timestamps (UTC), in models and in parameters such as
+`since` / `before`. Every model keeps the original payload in `raw` for fields
+not modelled yet, and `client.get(path, params)` reaches any endpoint that has no
+typed method yet.
+
+### Errors and rate limits
+
+Errors are typed (`AuthenticationError`, `NotFoundError`, `PermissionDeniedError`,
+`InvalidRequestError`, ...). Rate limits raise subclasses of `RateLimitError`:
+
+| Error | Retried automatically? |
+|---|---|
+| `PerMinuteLimitError`, `ConcurrencyLimitError` | Yes, after `Retry-After` (any method: a rejected request did nothing) |
+| `DailyLimitError` | No |
+| `ActionLimitError` (per-action caps such as deep scans) | No |
+
+503 responses (data being prepared) and other 5xx / network errors are retried
+for reads only. Configure with `PodscanConfig(max_retries=..., max_retry_wait_seconds=...)`.
+
+### Merged IDs
+
+When a podcast, person or publisher ID was merged into another, Podscan answers
+with the surviving record. `client.last_response.aliases_followed` lists the
+`requested_id` → `merged_into` pairs so you can update stored IDs.
 
 ## Development
 

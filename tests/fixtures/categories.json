@@ -1,0 +1,19 @@
+{
+  "categories": [
+    {
+      "category_id": "ct_zqbe76njpnyjx432",
+      "category_name": "arts",
+      "category_display_name": "Arts"
+    },
+    {
+      "category_id": "ct_3krv4dnrgw79l6o8",
+      "category_name": "books",
+      "category_display_name": "Books"
+    },
+    {
+      "category_id": "ct_lxbp9dwo2naeom7k",
+      "category_name": "design",
+      "category_display_name": "Design"
+    }
+  ]
+}

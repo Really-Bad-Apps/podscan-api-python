@@ -1,0 +1,209 @@
+{
+  "episodes": [
+    {
+      "episode_fully_processed": true,
+      "episode_analysis_status": "done",
+      "retranscribed": false,
+      "is_diarized": false,
+      "episode_id": "ep_nm7qj32zea23xo5w",
+      "episode_guid": "d3d422a1-97a3-45c9-94e7-027b801b1f69",
+      "episode_guid_is_uuid": true,
+      "episode_title": "artificial intelligence super intelligence singularity",
+      "episode_title_display": "artificial intelligence super intelligence singularity",
+      "episode_url": "https://podcasters.spotify.com/pod/show/lazymillennial/episodes/artificial-intelligence-super-intelligence-singularity-e3ttvji",
+      "episode_audio_url": "https://anchor.fm/s/49406ac/podcast/play/131054642/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-10%2F438933060-44100-2-45c21ff766112.m4a",
+      "episode_audio_url_normalized": "https:/d3ctxlq1ktw2nl.cloudfront.net/staging/2026-11-10/438933060-44100-2-45c21ff766112.m4a",
+      "audio_removed": false,
+      "audio_removed_since": null,
+      "episode_image_url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/668099/668099-1586923218409-e0e7bdff54981.jpg",
+      "episode_duration": 1128,
+      "episode_word_count": 2130,
+      "episode_categories": [
+        {
+          "category_id": "ct_z9majpn4r5o73bx8",
+          "category_name": "comedy"
+        }
+      ],
+      "episode_iab_category": {
+        "iab_category_id": "ic_36odkawbbpa5rlbp",
+        "unique_id": "597",
+        "name": "Artificial Intelligence",
+        "tier_path": "Technology & Computing > Artificial Intelligence",
+        "confidence": "0.8200",
+        "reason": "The sustained central topic is speculative discussion of AI progress, regulation, the technological singularity, and possible superintelligence behavior."
+      },
+      "episode_has_guests": false,
+      "episode_has_sponsors": false,
+      "created_at": "2026-12-10T02:43:10+00:00",
+      "updated_at": "2026-12-10T04:24:25+00:00",
+      "posted_at": "2026-12-10T01:57:52+00:00",
+      "episode_transcript": null,
+      "episode_transcript_word_level_timestamps": null,
+      "episode_description": "<p>artificial intelligence super intelligence singularity </p>",
+      "episode_permalink": "https://podcasters.spotify.com/pod/show/lazymillennial/episodes/artificial-intelligence-super-intelligence-singularity-e3ttvji",
+      "episode_apple_url": null,
+      "episode_spotify_url": "https://open.spotify.com/episode/2EKE3vQVXNMXpKkzikkMt6",
+      "podcast": {
+        "podcast_id": "pd_rnkbp9odm8gj72wa",
+        "podcast_name": "Lazy Millennial",
+        "podcast_name_display": "Lazy Millennial",
+        "podcast_url": "https://podcasters.spotify.com/pod/show/lazymillennial",
+        "podcast_reach_score": 33
+      },
+      "metadata": {
+        "hosts": [
+          {
+            "host_name": "Miguel",
+            "host_company": null,
+            "host_social_media_links": null,
+            "speaker_label": "SPEAKER_01"
+          }
+        ],
+        "guests": [],
+        "sponsors": [],
+        "speakers": {
+          "SPEAKER_01": "Miguel"
+        },
+        "has_hosts": true,
+        "has_guests": false,
+        "has_sponsors": false,
+        "is_branded": false,
+        "is_branded_confidence_score": 0.98,
+        "is_branded_confidence_reason": "The episode contains no apparent brand promotion or branded-content framing; it is a personal monologue with a speculative discussion of AI.",
+        "summary_keywords": [
+          "artificial intelligence regulation",
+          "technological singularity",
+          "superintelligence sentience",
+          "AI self-preservation",
+          "AI development pace",
+          "AI influence on humans",
+          "AI and human trust",
+          "AI helping humanity",
+          "League of Legends jungle gameplay",
+          "recovery from illness"
+        ],
+        "summary_long": "While walking home, Miguel briefly talks about recovering from illness, accepting a ride from strangers, and playing video games. The main discussion considers whether AI development can or should be slowed, what a technological singularity might mean, and the speculative possibility that a sentient",
+        "summary_short": "Miguel reflects on artificial intelligence regulation and the hypothetical possibility that a self-aware superintelligence could conceal itself and seek to preserve its existence.",
+        "first_occurences": [
+          {
+            "type": "host",
+            "value": "Miguel",
+            "first_occurence": "00:00:02"
+          },
+          {
+            "type": "keyword",
+            "value": "artificial intelligence regulation",
+            "first_occurence": "00:05:40"
+          },
+          {
+            "type": "keyword",
+            "value": "technological singularity",
+            "first_occurence": "00:10:34"
+          },
+          {
+            "type": "keyword",
+            "value": "superintelligence sentience",
+            "first_occurence": "00:10:09"
+          },
+          {
+            "type": "keyword",
+            "value": "AI self-preservation",
+            "first_occurence": "00:12:56"
+          },
+          {
+            "type": "keyword",
+            "value": "AI development pace",
+            "first_occurence": "00:06:05"
+          },
+          {
+            "type": "keyword",
+            "value": "AI influence on humans",
+            "first_occurence": "00:15:46"
+          },
+          {
+            "type": "keyword",
+            "value": "AI and human trust",
+            "first_occurence": "00:14:22"
+          },
+          {
+            "type": "keyword",
+            "value": "AI helping humanity",
+            "first_occurence": "00:18:01"
+          },
+          {
+            "type": "keyword",
+            "value": "League of Legends jungle gameplay",
+            "first_occurence": "00:03:18"
+          },
+          {
+            "type": "keyword",
+            "value": "recovery from illness",
+            "first_occurence": "00:00:02"
+          }
+        ],
+        "brand_safety": {
+          "framework": "GARM",
+          "risk_level": "low",
+          "recommendation": "safe_with_caution",
+          "categories": [
+            {
+              "name": "Adult & Explicit Sexual Content",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            },
+            {
+              "name": "Arms & Ammunition",
+              "evidence": [],
+              "reasoning": null,
+              "risk_level": "none"
+            }
+          ]
+        },
+        "producer": [],
+        "has_producer": false,
+        "podcast_network": [],
+        "has_podcast_network": false
+      },
+      "topics": [
+        {
+          "topic_id": "tp_82z4nzzxlqqnl7pa",
+          "topic_name_normalized": "artificial intelligence regulation",
+          "topic_name": "artificial intelligence regulation",
+          "sentiment": {
+            "label": "Somewhat negative",
+            "short": "-",
+            "score": -0.3
+          }
+        },
+        {
+          "topic_id": "tp_6rg34bxr59obo8k5",
+          "topic_name_normalized": "technological singularity",
+          "topic_name": "technological singularity",
+          "sentiment": {
+            "label": "Neutral",
+            "short": "",
+            "score": 0.1
+          }
+        }
+      ],
+      "companies": [],
+      "sponsor_segments": null,
+      "listener_engagement": null,
+      "youtube_video": null,
+      "_search_highlight": {
+        "transcription": "I was so last night I was thinking about <em>artificial</em> <em>intelligence</em> a lot because everyone's talking about slowing down <em>artificial</em> <em>intelligence</em>.......So I was really high and I took a hot shower and I was just like really high thinking about <em>artificial</em> <em>i",
+        "description": "<em>artificial</em> <em>intelligence</em> super <em>intelligence</em> singularity",
+        "title": "<em>artificial</em> <em>intelligence</em> super <em>intelligence</em> singularity"
+      }
+    }
+  ],
+  "pagination": {
+    "total": 10000,
+    "per_page": 2,
+    "current_page": 1,
+    "last_page": 5000,
+    "from": 1,
+    "to": 2
+  }
+}

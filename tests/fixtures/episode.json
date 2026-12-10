@@ -1,0 +1,65 @@
+{
+  "episode": {
+    "episode_fully_processed": true,
+    "episode_analysis_status": "not_planned",
+    "processing_status": "processed",
+    "processing_failure_reason": null,
+    "transcript_truncated": false,
+    "transcript_truncated_at_seconds": null,
+    "episode_source_duration_seconds": null,
+    "transcript_version": 1,
+    "transcript_hash": null,
+    "transcribed_at": null,
+    "retranscribed": false,
+    "is_diarized": false,
+    "episode_id": "ep_naq7xlqewwvrm6eg",
+    "episode_guid": "https://hubhopper.com/episode/artificial-intelligence-1571131286",
+    "episode_guid_is_uuid": false,
+    "episode_title": "artificial intelligence",
+    "episode_title_display": "artificial intelligence",
+    "episode_url": "https://hubhopper.com/episode/artificial-intelligence-1571131286/2329930",
+    "episode_audio_url": "https://play.hubhopper.com/d462bd961d2718594e5db68e2d0fc063.mp3?s=rss-feed",
+    "episode_audio_url_normalized": "play.hubhopper.com/d462bd961d2718594e5db68e2d0fc063.mp3?s=rss-feed",
+    "audio_removed": false,
+    "audio_removed_since": null,
+    "episode_image_url": "https://files.hubhopper.com/podcast/11435/episode/2329930/artificial-intelligence.png",
+    "episode_duration": 324,
+    "episode_word_count": 739,
+    "episode_categories": [
+      {
+        "category_id": "ct_akrev35bm4w4ypql",
+        "category_name": "society"
+      },
+      {
+        "category_id": "ct_ox4amd5d9pweyq2r",
+        "category_name": "culture"
+      }
+    ],
+    "episode_iab_category": null,
+    "episode_has_guests": null,
+    "episode_has_sponsors": null,
+    "created_at": "2024-05-11T11:10:25+00:00",
+    "updated_at": "2025-01-09T14:09:38+00:00",
+    "posted_at": "2019-10-15T09:21:26+00:00",
+    "episode_transcript": null,
+    "episode_transcript_word_level_timestamps": null,
+    "episode_description": "A few lines about artificial intelligence",
+    "episode_permalink": "https://hubhopper.com/episode/artificial-intelligence-1571131286/2329930",
+    "episode_apple_url": null,
+    "episode_spotify_url": null,
+    "podcast": {
+      "podcast_id": "pd_pmk29na3pya5ev8n",
+      "podcast_name": "artificial intelligence",
+      "podcast_name_display": "artificial intelligence",
+      "podcast_url": "https://hubhopper.com/podcast/artificial-intelligence/11435",
+      "podcast_reach_score": null
+    },
+    "metadata": null,
+    "topics": [],
+    "companies": [],
+    "sponsor_segments": null,
+    "listener_engagement": null,
+    "youtube_video": null,
+    "mentions": []
+  }
+}

@@ -2,4 +2,68 @@
 Typed Python client for the Podscan.fm REST API
 """
 
-__version__ = "0.0.1"
+from podscan_api._version import __version__
+from podscan_api.client import PodscanClient
+from podscan_api.config import PodscanConfig
+from podscan_api.exceptions import (
+    ActionLimitError,
+    APIErrorDetails,
+    AuthenticationError,
+    ConcurrencyLimitError,
+    ConflictError,
+    DailyLimitError,
+    InvalidRequestError,
+    NotFoundError,
+    PerMinuteLimitError,
+    PermissionDeniedError,
+    PodscanAPIError,
+    PodscanConfigError,
+    PodscanError,
+    PodscanTransportError,
+    RateLimitError,
+    ServerError,
+    ServiceUnavailableError,
+)
+from podscan_api.params import (
+    EpisodeSearchParams,
+    PodcastEpisodesParams,
+    PodcastSearchParams,
+    RecentEpisodesParams,
+    TranscriptOptions,
+)
+from podscan_api.resources import BulkEpisodesResult
+from podscan_api.responses import AliasFollowed, ApiResponse, RateLimitInfo
+from podscan_api.transport import RequestSpec
+
+__all__ = [
+    "__version__",
+    "ActionLimitError",
+    "AliasFollowed",
+    "APIErrorDetails",
+    "ApiResponse",
+    "AuthenticationError",
+    "BulkEpisodesResult",
+    "ConcurrencyLimitError",
+    "ConflictError",
+    "DailyLimitError",
+    "EpisodeSearchParams",
+    "InvalidRequestError",
+    "NotFoundError",
+    "PerMinuteLimitError",
+    "PermissionDeniedError",
+    "PodscanAPIError",
+    "PodcastEpisodesParams",
+    "PodcastSearchParams",
+    "PodscanClient",
+    "PodscanConfig",
+    "PodscanConfigError",
+    "PodscanError",
+    "PodscanTransportError",
+    "RateLimitError",
+    "RateLimitInfo",
+    "RecentEpisodesParams",
+    "RequestSpec",
+    "ServerError",
+    "ServiceUnavailableError",
+    "TranscriptOptions",
+]
