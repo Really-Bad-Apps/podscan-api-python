@@ -46,6 +46,7 @@ class RequestSpec:
     params: Mapping[str, Any] = field(default_factory=dict)
     json_body: Any = None
     idempotent: bool | None = None
+    timeout_seconds: float | None = None
 
     @property
     def is_idempotent(self) -> bool:
@@ -150,6 +151,11 @@ class Transport:
             "User-Agent": self._config.user_agent,
         }
 
+    def _timeout(self, spec: RequestSpec) -> httpx.Timeout:
+        if spec.timeout_seconds is None:
+            return self._http.timeout
+        return httpx.Timeout(spec.timeout_seconds)
+
     def _send_once(self, spec: RequestSpec) -> ApiResponse:
         url = self._config.base_url.rstrip("/") + "/" + spec.path.lstrip("/")
         try:
@@ -160,6 +166,7 @@ class Transport:
                 json=spec.json_body,
                 headers=self._headers(),
                 follow_redirects=True,
+                timeout=self._timeout(spec),
             )
         except httpx.HTTPError as error:
             raise PodscanTransportError(f"{spec.method} {spec.path} failed: {error}") from error

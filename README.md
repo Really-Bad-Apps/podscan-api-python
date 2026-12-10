@@ -88,6 +88,23 @@ with PodscanClient.from_env() as client:
     client.entities.appearances(people.guests[0].entity_id)
 ```
 
+### Related shows and rankings
+
+```python
+from podscan_api import AudienceOverlapParams, RankingsParams
+
+with PodscanClient.from_env() as client:
+    similar = client.podcasts.related("pd_...")      # full Podcast records
+
+    overlap = client.podcasts.audience_overlap("pd_...", AudienceOverlapParams(limit=10))
+    if not overlap.results:
+        print(overlap.source.reason)                 # e.g. insufficient_listener_data
+
+    # Slow endpoint: waits up to 120s by default instead of the client's 30s
+    top = client.podcasts.rankings(RankingsParams(min_score=90, limit=50))
+    print(top.total_count, [p.podcast_name for p in top.podcasts])
+```
+
 ### Discovery, charts and your team
 
 ```python

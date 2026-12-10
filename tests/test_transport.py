@@ -10,6 +10,7 @@ from podscan_api import (
     NotFoundError,
     PerMinuteLimitError,
     PermissionDeniedError,
+    PodscanClient,
     PodscanConfig,
     PodscanConfigError,
     PodscanTransportError,
@@ -188,8 +189,6 @@ def test_network_error_retried_then_raised(sleeper) -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         raise httpx.ConnectError("no route", request=request)
 
-    from podscan_api import PodscanClient
-
     config = PodscanConfig(api_key=TEST_API_KEY, max_retries=1)
     client = PodscanClient(
         config, http_client=httpx.Client(transport=httpx.MockTransport(handler)), sleeper=sleeper
@@ -204,3 +203,11 @@ def test_team_id_resolution(make_client) -> None:
     assert client.team_id("te_given") == "te_given"
     with pytest.raises(PodscanConfigError):
         client.team_id()
+
+
+def test_default_client_uses_configured_timeout() -> None:
+    client = PodscanClient(PodscanConfig(api_key="k", timeout_seconds=12.0))
+    try:
+        assert client._transport._http.timeout.read == 12.0
+    finally:
+        client.close()

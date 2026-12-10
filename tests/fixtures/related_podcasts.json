@@ -1,0 +1,260 @@
+{
+  "related_podcasts": [
+    {
+      "podcast_id": "pd_ym7vj48gelm543wp",
+      "podcast_guid": "932ba304-6831-5230-97d6-5237a16d4050",
+      "podcast_name": "the-ai-talks",
+      "podcast_name_display": "the-ai-talks",
+      "podcast_url": "https://feeds.acast.com/public/shows/theaitalks",
+      "podcast_description": "Welcome to 'AI Talks' podcast your guide to the rapidly evolving world of artificial intelligence. From creative pursuits to scientific breakthroughs, AI is reshaping our daily lives and future prospects. Join us as we explore cutting-edge developments, industry trends, and real-world applications o",
+      "podcast_image_url": "https://assets.pippa.io/shows/66e88cad4f38fdc2a5ca31aa/1752186199595-28e19de9-785d-4b00-a54f-401dc345b5dc.jpeg",
+      "podcast_categories": [
+        {
+          "category_id": "ct_6olr4e5ek5b7yj2a",
+          "category_name": "education"
+        },
+        {
+          "category_id": "ct_2v89gony7jnrqj3d",
+          "category_name": "news"
+        },
+        {
+          "category_id": "ct_3krv4dnrrqn79l6o",
+          "category_name": "technology"
+        }
+      ],
+      "podcast_iab_categories": [],
+      "podcast_has_guests": false,
+      "podcast_has_sponsors": true,
+      "feed_blocked": false,
+      "feed_block": {
+        "itunes_block": false,
+        "podcast_block": false,
+        "podcast_block_platforms": []
+      },
+      "podcast_itunes_id": "0",
+      "podcast_spotify_id": null,
+      "podcast_reach_score": 14,
+      "podcast_days_between_episodes": 7.2,
+      "podcast_release_frequency": "Weekly",
+      "diarization_status": "diarization_blocked",
+      "diarization_enabled": false,
+      "publisher_name": "George Denis",
+      "publisher_ids": [
+        "pb_abdl2g7x3r5k7xpr",
+        "pb_yk6l5r37aow5oaxp"
+      ],
+      "brand_safety": {
+        "framework": "GARM",
+        "risk_level": "low",
+        "recommendation": "safe_for_all"
+      },
+      "reach": {
+        "itunes": {
+          "itunes_rating_average": "",
+          "itunes_rating_count": "",
+          "itunes_rating_count_bracket": "0-10"
+        },
+        "spotify": {
+          "spotify_rating_average": "",
+          "spotify_rating_count": "",
+          "spotify_rating_count_bracket": "0-10"
+        },
+        "audience_size": 100,
+        "social_links": [],
+        "email": "contact@example.com, contact@example.com",
+        "feed_email": "contact@example.com",
+        "feed_email_type": "host_relay",
+        "website": "https://feeds.acast.com/public/shows/theaitalks"
+      },
+      "rss_url": "https://feeds.acast.com/public/shows/66e88cad4f38fdc2a5ca31aa",
+      "rss_url_normalized": "feeds.acast.com/public/shows/66e88cad4f38fdc2a5ca31aa",
+      "is_active": true,
+      "episode_count": 113,
+      "episodes_in_database": 113,
+      "audio_removed_episodes": 0,
+      "language": "en",
+      "region": "us",
+      "last_posted_at": "2026-12-04T23:59:49+00:00",
+      "last_scanned_at": "2026-12-05T01:03:17+00:00",
+      "created_at": "2024-09-16T21:43:20+00:00",
+      "updated_at": "2026-12-08T23:23:46+00:00",
+      "is_duplicate": false,
+      "is_duplicate_of": null,
+      "avg_episode_duration": 361,
+      "avg_episode_duration_display": "6m",
+      "listener_engagement": null,
+      "podcast_summary": {
+        "tone": "informative, analytical",
+        "style": "Co-hosted weekly news roundup covering multiple AI stories per episode.",
+        "keywords": [
+          "artificial intelligence",
+          "frontier AI models",
+          "autonomous agents",
+          "AI chips",
+          "data centers",
+          "AI investment",
+          "enterprise technology",
+          "AI governance",
+          "energy infrastructure",
+          "AI workforce impacts"
+        ],
+        "generated_at": "2026-11-21T00:31:54+00:00",
+        "summary_long": "the-ai-talks is a weekly news podcast covering developments in artificial intelligence, including frontier models, autonomous agents, chips, data centers, and major company investments. Recent episodes also examine AI’s effects on business costs, energy infrastructure, scientific research, and gover",
+        "summary_short": "Weekly AI news roundup for listeners tracking developments in artificial intelligence.",
+        "summary_medium": "the-ai-talks is a weekly AI news podcast hosted by Emma and Jack. It surveys developments in models, agents, computing infrastructure, business, and policy, with attention to their practical and economic implications.",
+        "target_audience": "People following artificial intelligence who want a regular overview of technical, business, and policy developments.",
+        "recent_episode_summaries": [
+          {
+            "title": "Weekly AI News - Nov 20, 2026",
+            "summary": "Emma and Jack discuss AI systems that model the physical world, including 3D simulation and digitized smell, alongside advances in chip-design automation.",
+            "posted_at": "2026-11-20T23:48:06+00:00",
+            "episode_id": "ep_3eoyjmp8nzg6jmbk"
+          }
+        ]
+      },
+      "recent_companies": [
+        {
+          "company_id": "co_nb6vkr7xo7w285gx",
+          "name": "NVIDIA CORP",
+          "ticker": "NVDA",
+          "exchange": "NASDAQ",
+          "security_type": "common_stock",
+          "status": "active",
+          "mention_count": 6,
+          "episode_count": 4,
+          "last_mentioned_at": "2026-12-04T23:59:49+00:00"
+        }
+      ]
+    },
+    {
+      "podcast_id": "pd_a3do5baq8dejkxyr",
+      "podcast_guid": "4d6c4b7b-3395-59f8-87ca-c712d8c72866",
+      "podcast_name": "A Journalist's Guide To AI",
+      "podcast_name_display": "A Journalist's Guide To AI",
+      "podcast_url": "https://saspod.com/ProfYumi/124",
+      "podcast_description": "<p>   A Journalist’s Guide to AI helps journalists, PR pros and media creators use AI without losing their voice. </p><p><br></p><p>Hosted by professor and coach Yumi Wilson, each episode offers practical tips, real prompts, and ethical strategies using tools like ChatGPT, Otter.ai, and Perplexity. ",
+      "podcast_image_url": "https://saspod.com/estream/ProfYumi/s/124/251219_YW_A_Journalists_Guide_To_AI_2245.jpg",
+      "podcast_categories": [
+        {
+          "category_id": "ct_6olr4e5ek5b7yj2a",
+          "category_name": "education"
+        },
+        {
+          "category_id": "ct_2v89gony7jnrqj3d",
+          "category_name": "news"
+        },
+        {
+          "category_id": "ct_3krv4dnrrqn79l6o",
+          "category_name": "technology"
+        }
+      ],
+      "podcast_iab_categories": [],
+      "podcast_has_guests": false,
+      "podcast_has_sponsors": true,
+      "feed_blocked": false,
+      "feed_block": {
+        "itunes_block": false,
+        "podcast_block": false,
+        "podcast_block_platforms": []
+      },
+      "podcast_itunes_id": "1731914193",
+      "podcast_spotify_id": null,
+      "podcast_reach_score": 26,
+      "podcast_days_between_episodes": 29.2,
+      "podcast_release_frequency": "Monthly",
+      "diarization_status": "diarization_recommended",
+      "diarization_enabled": true,
+      "publisher_name": "ProfYumi",
+      "publisher_ids": [
+        "pb_my7zgwpxdze5p2vr"
+      ],
+      "brand_safety": null,
+      "reach": {
+        "itunes": {
+          "itunes_rating_average": "5",
+          "itunes_rating_count": "3",
+          "itunes_rating_count_bracket": "0-10"
+        },
+        "spotify": {
+          "spotify_rating_average": "",
+          "spotify_rating_count": "",
+          "spotify_rating_count_bracket": "0-10"
+        },
+        "audience_size": 200,
+        "social_links": [
+          {
+            "platform": "linkedin",
+            "url": "https://www.linkedin.com/in/yumiwilson"
+          },
+          {
+            "platform": "instagram",
+            "url": "https://www.instagram.com/aiinjournalism"
+          },
+          {
+            "platform": "twitter",
+            "url": "https://twitter.com/WilsonYumi70520"
+          },
+          {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/profyumiwilson"
+          },
+          {
+            "platform": "youtube",
+            "url": "https://www.youtube.com/@YumiWilson"
+          }
+        ],
+        "email": "contact@example.com",
+        "feed_email": "contact@example.com",
+        "feed_email_type": "direct",
+        "website": "https://saspod.com/ProfYumi/124"
+      },
+      "rss_url": "https://saspod.com/feed/apple/ProfYumi/124.xml",
+      "rss_url_normalized": "saspod.com/feed/apple/profyumi/124.xml",
+      "is_active": true,
+      "episode_count": 34,
+      "episodes_in_database": 32,
+      "audio_removed_episodes": 0,
+      "language": "en",
+      "region": "us",
+      "last_posted_at": "2026-10-05T14:31:00+00:00",
+      "last_scanned_at": "2026-10-05T16:04:14+00:00",
+      "created_at": "2024-04-07T01:31:28+00:00",
+      "updated_at": "2026-12-09T18:21:18+00:00",
+      "is_duplicate": false,
+      "is_duplicate_of": null,
+      "avg_episode_duration": 2732,
+      "avg_episode_duration_display": "45m",
+      "listener_engagement": null,
+      "podcast_summary": {
+        "tone": "educational, analytical, interview-driven",
+        "style": "Interview podcast hosted by Yumi Wilson, with journalists, newsroom leaders, and AI specialists as guests.",
+        "keywords": [
+          "artificial intelligence in journalism",
+          "newsroom technology",
+          "AI ethics",
+          "source protection",
+          "AI verification",
+          "misinformation",
+          "local news sustainability",
+          "media trust",
+          "AI regulation",
+          "journalism business models"
+        ],
+        "generated_at": "2026-12-06T21:09:49+00:00",
+        "summary_long": "A Journalist's Guide To AI examines how artificial intelligence affects journalism, including newsroom operations, reporting practices, source protection, verification, audience trust, and the business pressures facing news organizations. Episodes also explore AI's use in education, social change, a",
+        "summary_short": "Interview podcast on artificial intelligence in journalism for journalists and media professionals.",
+        "summary_medium": "A Journalist's Guide To AI is an interview podcast about AI's effects on journalism, from newsroom tools and verification to source protection and local-news sustainability. Host Yumi Wilson speaks with journalists, media leaders, and technology specialists about the practical and ethical choices fa",
+        "target_audience": "Journalists and media professionals looking to understand AI's practical, ethical, and business implications for news work.",
+        "recent_episode_summaries": [
+          {
+            "title": "Local News, AI and the Fight for Trust | Eric Johnston",
+            "summary": "Yumi Wilson speaks with former media executive Eric Johnston about how AI intersects with local-news leadership, shrinking margins, changing audience behavior, and the challenge of sustaining public trust.",
+            "posted_at": "2026-10-05T14:31:00+00:00",
+            "episode_id": "ep_m6k9r6k489g7j5gz"
+          }
+        ]
+      },
+      "recent_companies": []
+    }
+  ]
+}

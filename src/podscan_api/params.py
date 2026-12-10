@@ -277,3 +277,43 @@ class EntitySearchParams:
             "order_by": self.order_by,
             "order_dir": self.order_dir,
         }
+
+
+@dataclass(frozen=True)
+class AudienceOverlapParams:
+    """GET /podcasts/{podcast}/audience-overlap. window e.g. "90d" (Podscan's default)."""
+
+    window: str | None = None
+    limit: int | None = None
+    sort: str | None = None
+    min_shared: int | None = None
+
+    def to_params(self) -> dict[str, Any]:
+        return {
+            "window": self.window,
+            "limit": self.limit,
+            "sort": self.sort,
+            "min_shared": self.min_shared,
+        }
+
+
+@dataclass(frozen=True)
+class RankingsParams:
+    """GET /podcasts/rankings: podcasts by Podscan Reach Score (0-100).
+
+    order: desc | asc; limit up to 1000.
+    """
+
+    min_score: int | None = None
+    max_score: int | None = None
+    order: str | None = None
+    limit: int | None = None
+
+    def to_params(self) -> dict[str, Any]:
+        return {
+            "min_score": self.min_score,
+            "max_score": self.max_score,
+            "order": self.order,
+            "limit": self.limit,
+            "format": "json",
+        }

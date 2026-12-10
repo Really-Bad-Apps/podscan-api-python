@@ -25,6 +25,12 @@ from podscan_api.models.episode import (
     EpisodeTopic,
     SponsorSegment,
 )
+from podscan_api.models.overlap import (
+    AudienceOverlap,
+    OverlapResult,
+    OverlapSource,
+    PodcastRankings,
+)
 from podscan_api.models.people import (
     AnalysisPerson,
     AnalysisSponsor,
@@ -57,6 +63,7 @@ __all__ = [
     "AlertMention",
     "AnalysisPerson",
     "AnalysisSponsor",
+    "AudienceOverlap",
     "CatchupSummary",
     "Category",
     "ChartCategory",
@@ -78,12 +85,15 @@ __all__ = [
     "IabCategory",
     "LatestGuests",
     "LatestSponsors",
+    "OverlapResult",
+    "OverlapSource",
     "Page",
     "Pagination",
     "PlatformRating",
     "Podcast",
     "PodcastAnalysis",
     "PodcastList",
+    "PodcastRankings",
     "PodcastReach",
     "PodcastRef",
     "Publisher",

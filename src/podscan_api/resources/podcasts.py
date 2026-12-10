@@ -3,15 +3,25 @@
 from typing import Any
 
 from podscan_api.exceptions import NotFoundError
+from podscan_api.models._parse import as_dict
 from podscan_api.models.common import Page, parse_items
 from podscan_api.models.episode import Episode
+from podscan_api.models.overlap import AudienceOverlap, PodcastRankings
 from podscan_api.models.people import LatestGuests, LatestSponsors, PodcastAnalysis
 from podscan_api.models.podcast import Podcast
-from podscan_api.params import PodcastEpisodesParams, PodcastSearchParams, TranscriptOptions
+from podscan_api.params import (
+    RankingsParams,
+    AudienceOverlapParams,
+    PodcastEpisodesParams,
+    PodcastSearchParams,
+    TranscriptOptions,
+)
 from podscan_api.resources._base import Resource, unwrap, unwrap_object
 from podscan_api.responses import ApiResponse
+from podscan_api.transport import RequestSpec
 
 MAX_RSS_BATCH = 50
+RANKINGS_TIMEOUT_SECONDS = 120.0
 
 
 class PodcastsResource(Resource):
@@ -42,6 +52,42 @@ class PodcastsResource(Resource):
         response = self._get(f"/podcasts/{podcast_id}/latest/episode", query)
         data = unwrap_object(response.data, "episode")
         return Episode.from_dict(data) if data else None
+
+    def rankings(
+        self,
+        params: RankingsParams | None = None,
+        timeout_seconds: float = RANKINGS_TIMEOUT_SECONDS,
+    ) -> PodcastRankings:
+        """GET /podcasts/rankings: podcasts ordered by Reach Score.
+
+        Slow on Podscan's side (over 30s observed even for limit=5), so this call
+        waits up to timeout_seconds (120 by default) instead of the client default.
+        """
+        spec = RequestSpec(
+            method="GET",
+            path="/podcasts/rankings",
+            params=(params or RankingsParams()).to_params(),
+            timeout_seconds=timeout_seconds,
+        )
+        response = self._client.request(spec)
+        return PodcastRankings.from_dict(as_dict(response.data))
+
+    def related(self, podcast_id: str, similarity_source: str | None = None) -> list[Podcast]:
+        """GET /podcasts/{podcast}/related_podcasts: similar shows as full podcast records
+        (no similarity score is returned; order is Podscan's)."""
+        params = {"similarity_source": similarity_source}
+        response = self._get(f"/podcasts/{podcast_id}/related_podcasts", params)
+        return parse_items(unwrap(response.data, "related_podcasts"), Podcast.from_dict)
+
+    def audience_overlap(
+        self, podcast_id: str, params: AudienceOverlapParams | None = None
+    ) -> AudienceOverlap:
+        """GET /podcasts/{podcast}/audience-overlap: shows that share listeners, from
+        Podscan's analytics sample. Empty results with source.reason set when there
+        is not enough listener data (e.g. insufficient_listener_data)."""
+        query = (params or AudienceOverlapParams()).to_params()
+        response = self._get(f"/podcasts/{podcast_id}/audience-overlap", query)
+        return AudienceOverlap.from_dict(as_dict(response.data))
 
     def analysis(self, podcast_id: str) -> PodcastAnalysis:
         """GET /podcasts/{podcast}/analysis: guests, hosts and sponsors across recent

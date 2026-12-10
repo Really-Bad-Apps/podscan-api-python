@@ -1,0 +1,13 @@
+{
+  "data_basis": "Counts (`distinct_listeners`, `podcast_audience_size`, `shared_listeners`) describe listeners observed in our behavioral analytics sample for the selected window, not a podcast's total audience. Ratio metrics (`source_overlap_pct`, `target_overlap_pct`, `jaccard`, `lift`) are statistically meaningfu",
+  "source": {
+    "podcast_id": "pd_ely658mwxqojq7ng",
+    "title": "AI Explained",
+    "distinct_listeners": 0,
+    "window": "90d",
+    "sampled": false,
+    "sample_size": null,
+    "reason": "insufficient_listener_data"
+  },
+  "results": []
+}
