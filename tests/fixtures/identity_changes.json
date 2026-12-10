@@ -1,0 +1,48 @@
+{
+  "changes": [
+    {
+      "change_id": "ix_eo53pn7xwj4gmdav",
+      "change_type": "publisher_assigned",
+      "subject_type": "podcast",
+      "subject_id": "pd_42yajrev2bn9p8ow",
+      "field": "publisher",
+      "before": null,
+      "after": "pb_jmpw9ln2exxga8qd",
+      "details": null,
+      "actor": "automated_pipeline",
+      "occurred_at": "2026-11-09T14:12:10+00:00",
+      "recorded_at": "2026-11-09T14:12:10+00:00",
+      "reverts": null
+    },
+    {
+      "change_id": "ix_mzkpew6ovjaly29b",
+      "change_type": "publisher_assigned",
+      "subject_type": "podcast",
+      "subject_id": "pd_a86x53xvr2m5wgdv",
+      "field": "publisher",
+      "before": null,
+      "after": "pb_jmpw9lpmpox5a8qd",
+      "details": null,
+      "actor": "automated_pipeline",
+      "occurred_at": "2026-11-09T14:13:46+00:00",
+      "recorded_at": "2026-11-09T14:13:46+00:00",
+      "reverts": null
+    },
+    {
+      "change_id": "ix_b8ldezj956pvng9a",
+      "change_type": "id_set",
+      "subject_type": "podcast",
+      "subject_id": "pd_a86x53xvr2m5wgdv",
+      "field": "spotify_id",
+      "before": null,
+      "after": "23lQtot9CNrxJ3lGyiZodk",
+      "details": null,
+      "actor": "automated_pipeline",
+      "occurred_at": "2026-11-09T14:13:48+00:00",
+      "recorded_at": "2026-11-09T14:13:48+00:00",
+      "reverts": null
+    }
+  ],
+  "next_cursor": "ix_b8ldezj956pvng9a",
+  "has_more": true
+}

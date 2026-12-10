@@ -10,6 +10,7 @@ from podscan_api.resources.discovery import (
     TopicsResource,
 )
 from podscan_api.resources.episodes import BulkEpisodesResult, EpisodesResource
+from podscan_api.resources.platform import IdentityChangesResource, StatsResource
 from podscan_api.resources.podcasts import PodcastsResource
 from podscan_api.resources.team import TeamResource
 
@@ -20,9 +21,11 @@ __all__ = [
     "CompaniesResource",
     "EntitiesResource",
     "EpisodesResource",
+    "IdentityChangesResource",
     "PodcastsResource",
     "PublishersResource",
     "SponsorsResource",
+    "StatsResource",
     "TeamResource",
     "TeamsResource",
     "TopicsResource",

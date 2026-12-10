@@ -15,9 +15,11 @@ from podscan_api.resources import (
     CompaniesResource,
     EntitiesResource,
     EpisodesResource,
+    IdentityChangesResource,
     PodcastsResource,
     PublishersResource,
     SponsorsResource,
+    StatsResource,
     TeamResource,
     TeamsResource,
     TopicsResource,
@@ -59,6 +61,8 @@ class PodscanClient:
         self.publishers = PublishersResource(self)
         self.charts = ChartsResource(self)
         self.team = TeamResource(self)
+        self.stats = StatsResource(self)
+        self.identity_changes = IdentityChangesResource(self)
 
     @classmethod
     def from_env(cls) -> "PodscanClient":

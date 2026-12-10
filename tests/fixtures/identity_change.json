@@ -1,0 +1,16 @@
+{
+  "change": {
+    "change_id": "ix_eo53pn7xwj4gmdav",
+    "change_type": "publisher_assigned",
+    "subject_type": "podcast",
+    "subject_id": "pd_42yajrev2bn9p8ow",
+    "field": "publisher",
+    "before": null,
+    "after": "pb_jmpw9ln2exxga8qd",
+    "details": null,
+    "actor": "automated_pipeline",
+    "occurred_at": "2026-11-09T14:12:10+00:00",
+    "recorded_at": "2026-11-09T14:12:10+00:00",
+    "reverts": null
+  }
+}

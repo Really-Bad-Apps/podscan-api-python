@@ -151,6 +151,27 @@ with PodscanClient.from_env() as client:
             print(category.name, category.risk_level, category.timestamps)
 ```
 
+### Catalogue statistics and identity changes
+
+```python
+with PodscanClient.from_env() as client:
+    stats = client.stats.get()
+    print(stats.total_podcasts, stats.active_podcasts, stats.active_window_days)
+    for item in stats.top_hosting_companies_active[:5]:   # largest first
+        print(item.name, item.count)
+
+    # Log of ID and publisher changes, oldest first, paged by cursor
+    page = client.identity_changes.list(per_page=100)
+    for change in page.items:
+        print(change.subject_id, change.change_type, change.field_name, change.after)
+    if page.has_more:
+        page = client.identity_changes.list(cursor=page.next_cursor)
+
+    # Or let the client follow the cursor; each page is one request
+    for change in client.identity_changes.iterate(cursor=saved_cursor):
+        ...
+```
+
 ### Discovery, charts and your team
 
 ```python
